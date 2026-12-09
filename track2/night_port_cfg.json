@@ -1,0 +1,125 @@
+{
+ "enc_cfg": {
+  "arch": "sf",
+  "S": 48,
+  "F1": 64,
+  "k": 25,
+  "pool": 75,
+  "stride": 15,
+  "D": 64,
+  "drop": 0.5,
+  "eps": 0.001,
+  "k0": 1.0
+ },
+ "train_cfg": {
+  "n_shuffle": 10,
+  "n_runshuffle": 10,
+  "task": 1,
+  "save_net": 1,
+  "ext": [],
+  "kinds": [
+   "pro"
+  ],
+  "nS": [
+   13
+  ],
+  "lam": 0,
+  "steps": 12000,
+  "aug_rot": 0.8,
+  "aug_stretch": 0.1,
+  "arch": "sf"
+ },
+ "full_prm": {
+  "cviews": [
+   "dc",
+   "bpt_1"
+  ],
+  "km": 2,
+  "wd": 2,
+  "a": 1,
+  "b": 4.5,
+  "n0": 10,
+  "hyb": 1,
+  "views": [
+   "bp",
+   "dc",
+   "bpt",
+   "slow",
+   "emb"
+  ],
+  "biters": 8,
+  "gb": 8,
+  "gb_div": 25,
+  "gw": 1,
+  "gviews": [
+   "bp",
+   "dc",
+   "bpt",
+   "psd",
+   "slow",
+   "ts",
+   "emb"
+  ],
+  "gvw": {
+   "emb": 3
+  },
+  "lam": {
+   "emb": 1.0
+  },
+  "spec": 14,
+  "hw": 0.4,
+  "ng": 30,
+  "kdiv": 6
+ },
+ "port_prm": {
+  "cviews": [],
+  "wd": 2,
+  "a": 1,
+  "b": 4.5,
+  "n0": 10,
+  "hyb": 1,
+  "views": [
+   "emb"
+  ],
+  "gviews": [],
+  "biters": 8,
+  "gw": 0,
+  "lam": {
+   "emb": 1.0
+  }
+ },
+ "m1_prm": {
+  "cviews": [
+   "dc",
+   "bpt_1"
+  ],
+  "km": 2,
+  "wd": 2,
+  "a": 1,
+  "b": 4.5,
+  "n0": 10,
+  "hyb": 1,
+  "views": [
+   "bp",
+   "dc",
+   "bpt",
+   "slow",
+   "emb"
+  ],
+  "biters": 8,
+  "gb": 8,
+  "gb_div": 25,
+  "gw": 0,
+  "gviews": [],
+  "gvw": {
+   "emb": 3
+  },
+  "lam": {
+   "emb": 1.0
+  },
+  "spec": 14,
+  "hw": 0.4,
+  "ng": 30,
+  "kdiv": 6
+ }
+}

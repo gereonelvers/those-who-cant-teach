@@ -1,0 +1,15 @@
+#!/usr/bin/env bash
+# `modal` of the local backend: a stand-in for the Modal command line that runs the Track 2 launchers on this machine.
+# NOT the Modal client. `python -m track2.reproduce ... --backend local` calls this file wherever the Modal path calls
+# `modal` (track2/local_backend/README.md). The client part needs Python 3.10+ and only the standard library;
+# PNPL_LOCAL_PYTHON names the interpreter (default: .venv/bin/python of the repository, else python3).
+set -euo pipefail
+HERE="$(cd "$(dirname "$(readlink -f "${BASH_SOURCE[0]}")")" && pwd)"
+SHIM="$(dirname "$HERE")/shim"
+export PYTHONPATH="$SHIM${PYTHONPATH:+:$PYTHONPATH}"
+export PATH="$HERE:$PATH"
+if [[ -z "${PNPL_LOCAL_PYTHON:-}" ]]; then      # the repository's own interpreter if it is there, else python3
+    REPO="$(dirname "$(dirname "$(dirname "$HERE")")")"
+    if [[ -x "$REPO/.venv/bin/python" ]]; then PNPL_LOCAL_PYTHON="$REPO/.venv/bin/python"; else PNPL_LOCAL_PYTHON=python3; fi
+fi
+exec "$PNPL_LOCAL_PYTHON" -m modal._cli "$@"

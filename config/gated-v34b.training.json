@@ -1,0 +1,582 @@
+{
+ "package": "pnpl-proteus-gated-v34b",
+ "command": ".venv/bin/python -m track2.reproduce all --prefix <prefix> --only pnpl-proteus-gated-v34b --gpu --data-from-release",
+ "inputs": {
+  "proteus_release": "NEMAR nm000290 v1.0.0 (track2/download_proteus.py, every file checksummed)",
+  "windows_file": "data/track2/official/proteus_windows_uv.npz",
+  "windows_sha256": "6030e45a05f6f67a64b962756d6d04beef8afa6eb1c8ae8a60fdb3c5a6eaed5e",
+  "windows_release": {
+   "repo": "gereonelvers/eeg-challenge-2026-track2-audit",
+   "tag": "track2-data-windows",
+   "asset": "proteus_windows_uv.npz"
+  },
+  "pretrained": {
+   "brain-bzh/reve-base": "dc2a075c287bb2f6c04ee5875bd79535a0f7dba6",
+   "brain-bzh/reve-positions": "befa5b57a455b77cf302daf610c2e9ed8140bace"
+  },
+  "external_corpora": [
+   "dreyer2023",
+   "lee2019",
+   "physionet",
+   "shin2017a",
+   "shin2017b",
+   "bnci2015004",
+   "wang2022",
+   "shin2018wg"
+  ]
+ },
+ "package_definition": {
+  "views": [
+   "le",
+   "tsg",
+   "erp",
+   "le_car",
+   "tsg_car",
+   "erp_car",
+   "le@0-2",
+   "le@2-4",
+   "le_car@0-2",
+   "le_car@2-4"
+  ],
+  "router_view": "le_car",
+  "k0": 5,
+  "min_step": 0.03,
+  "bal_step": 0.05,
+  "w_max": 0.5,
+  "g0": 0.95,
+  "g_pow": 3,
+  "C_head": 0.01,
+  "C_router": 0.001,
+  "deep": "artifacts/track2/deep-pilot/<prefix>final-shallow-ea.pt",
+  "deep_w": 0.25,
+  "fbc": "artifacts/track2/deep-pilot/<prefix>final-fbcnet-ea-plain.pt",
+  "fbc_w": 0.25,
+  "fbc_crops": 3,
+  "reve": "artifacts/track2/deep-pilot/<prefix>final-reve-lora16-s6.pt",
+  "reve_w": 0.25,
+  "reve_crops": 3,
+  "inc": "artifacts/track2/deep-pilot/<prefix>final-inceptionmi-ea-plain.pt",
+  "inc_w": 0.25,
+  "inc_crops": 3,
+  "router_calibrate": true,
+  "head_perm": 2,
+  "sf_recognise": {
+   "thr": 0.97,
+   "nmin": 20,
+   "route": true,
+   "known": true
+  },
+  "pcond2": "artifacts/track2/v15/<prefix>final-pe/pcond.pt",
+  "pcond2_agree": true,
+  "pcond2_bf16": true,
+  "budget_off": true,
+  "pop": "artifacts/track2/pop/<prefix>pop-recol.pt",
+  "rid": "artifacts/track2/runid/<prefix>q-spd1-t05.pt",
+  "sched": {
+   "head": [
+    -0.027,
+    0.192,
+    0.437,
+    0.698,
+    0.906,
+    1.01,
+    1.059
+   ],
+   "pkg": [
+    1.126,
+    1.104,
+    1.055,
+    1.012,
+    1.0,
+    0.994,
+    0.986
+   ],
+   "teach": [
+    0.05,
+    0.137,
+    0.174,
+    0.156,
+    0.128,
+    0.082,
+    0.022
+   ]
+  },
+  "rec": {
+   "view": "le_car",
+   "tau": [
+    0.4,
+    0.5
+   ],
+   "route": "or",
+   "known": "or",
+   "keep_sf": false,
+   "deep_gate": false
+  },
+  "wm": {
+   "w": 0.15,
+   "gate": true
+  },
+  "rvh": {
+   "lam": 0.3,
+   "alpha": 0.15,
+   "known": 1.0
+  },
+  "agate": {
+   "lo": 0.15,
+   "hi": 0.277,
+   "gmin": 0.5,
+   "t_min": 30,
+   "c": 0.0,
+   "exempt": {
+    "people": [
+     "P04"
+    ],
+    "reason": "A judgment, not a rule. P04 is the single outlier of the ten released people: its teacher reaches 59.6 / 44.7 % on acquisition / online windows against 72.9 / 72.2 % for the other nine; the agreement between the teacher's three streams is below 0.20 in each of its sessions as a stranger and nobody else is below 0.22; and its own held-out sessions lose with the opening. Every other recognised person gets the opening."
+   }
+  },
+  "insession": {
+   "view": "tsg",
+   "gamma": 4.0,
+   "beta": 3.0,
+   "min_n": 12,
+   "t_full": 90.0,
+   "sinkhorn": 8,
+   "teacher": "pop",
+   "co": true,
+   "known_shrink": 0.6,
+   "gate_lo": 0.6,
+   "gate_width": 0.3,
+   "heads": [
+    {
+     "part": "offdiag",
+     "lam": 0.1,
+     "alpha": 0.375
+    },
+    {
+     "part": "diag",
+     "lam": 0.3,
+     "alpha": 0.15
+    },
+    {
+     "view": "aug",
+     "part": "offdiag",
+     "lam": 0.3,
+     "alpha": 0.3,
+     "known": "off"
+    },
+    {
+     "view": "erp",
+     "part": "all",
+     "lam": 1.0,
+     "alpha": 0.15,
+     "known": "off"
+    },
+    {
+     "view": "tsgk",
+     "part": "offdiag",
+     "lam": 0.1,
+     "alpha": 0.375
+    },
+    {
+     "view": "tsgk",
+     "part": "diag",
+     "lam": 0.3,
+     "alpha": 0.15
+    }
+   ],
+   "robust": true,
+   "state_k": 10,
+   "auto": true,
+   "z0": 2.0,
+   "z1": 4.0,
+   "auto_bal_step": 0.05,
+   "xheads": [
+    {
+     "view": "osc",
+     "lam": 0.3,
+     "alpha": 0.3,
+     "norm": "cz"
+    },
+    {
+     "view": "sh",
+     "lam": 0.3,
+     "alpha": 0.15
+    },
+    {
+     "view": "slow",
+     "lam": 0.3,
+     "alpha": 0.15,
+     "norm": "cz"
+    }
+   ],
+   "retro": "gated",
+   "state_unscaled": true,
+   "amp_guard": 8.0,
+   "xpart": 4,
+   "back": 0.5,
+   "back_iters": 6,
+   "ocw": 0.25,
+   "wmap": {
+    "rank": 32,
+    "c": 10.0
+   },
+   "rank_k": 20,
+   "known_teacher": "prod",
+   "xknown": 0.5
+  },
+  "pop_ea_k0": 5.0,
+  "pexp": {
+   "g": 1.0,
+   "T": 5.0,
+   "k": 3
+  },
+  "night": {
+   "w": 0.04,
+   "file": "night.pt",
+   "src": "artifacts/track2/night/<prefix>v34/night-v34-all.pt"
+  },
+  "selection": {
+   "pieces": "the night pipeline M1 (as in gated-v34: same code, same night.pt) multiplied into gated-v32sa's final output at weight 0.04 instead of gated-v34's 0.05; nothing else differs from gated-v34",
+   "selected_on": "the ten released people (reports/track2/standalone-night.md): the pipeline's design and the form M1 (the smallest of five forms within 0.1 of the best, a rule declared before the stage-2 numbers) were chosen on these people's leave-one-person-out scores; the weight 0.05 is the value every leave-one-person-out fold chose in stage 1, fixed before the stage-2 runs",
+   "result_against_gated_v32sa": "stage 2 (fold encoders y1, stored gated-v32sa streams, fixed weight 0.05): ten strangers +0.28 / +0.41 / +0.49 (s.e. 0.27) / +0.67 local person points (recording order / grouped by task / random permutation, ten draws / runs shuffled, ten draws); sixteen recognised sessions of P04 and P10: -0.08 / -0.12 / +0.23 / +0.58; with the streaming reference night_ref.py in place of the stored-stream simulation (reports/track2/night-check-mac.md) +0.26 / +0.48 / +0.49 / +0.68 and -0.15 / -0.09 / +0.28 / +0.57; the gain sits in the people the package finds hardest (P05, P04, P03), and the weight is close to where the combination turns negative on the recognised sessions (w = 0.1: -0.4 to -1.0)",
+   "bar": "the stage's declared go bar (+0.5 nested under the permutation on the strangers) was met only by other weightings; the fixed-weight form was ported by the coordinator's decision (requests R67, R68)",
+   "fitted": "new: night.pt (four encoders and two linear read-outs, all 2,655 released windows of the ten people); every other array and network file is gated-v32sa's",
+   "weight": "0.04 instead of 0.05, chosen after the stage-2 numbers were known (post hoc, reports/track2/adversarial-review/REVIEW-v34.md sections 4.2, 4.3 and 5): a leave-one-person-out choice over a grid in steps of 0.01 picks 0.04 in seven of the ten folds and on all ten people; at 0.04 all eight side x order cells of stage 2 are better than at 0.05 (strangers +0.53 / +0.52 / +0.51 / +0.70, recognised +0.22 / +0.07 / +0.36 / +0.75 local person points); and 0.04 is further from the calibration cliff (if the night outputs are 1.5 times sharper on new data, the recognised gain vanishes at 0.05)",
+   "evidence": "reports/track2/chain-v34b.md (equivalence on 15 folds x 4 orders and the checks of this ZIP), reports/track2/chain-v34.md"
+  }
+ },
+ "stage_deep": {
+  "launcher": "track2/modal_deep.py",
+  "jobs": [
+   {
+    "kind": "cnn",
+    "name": "final-shallow-ea",
+    "cfg": {
+     "model": "shallow",
+     "lr": 0.0006,
+     "ea_order": "task"
+    },
+    "seeds": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7
+    ]
+   },
+   {
+    "kind": "cnn",
+    "name": "final-fbcnet-ea",
+    "cfg": {
+     "model": "fbcnet",
+     "ea_order": "task"
+    },
+    "seeds": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7
+    ]
+   },
+   {
+    "kind": "reve",
+    "name": "final-reve-lora16",
+    "cfg": {
+     "mode": "lora",
+     "rank": 16,
+     "alpha": 32,
+     "epochs": 30,
+     "ckpts": [
+      30
+     ],
+     "ea_order": "task"
+    },
+    "seeds": [
+     0,
+     1,
+     2
+    ]
+   },
+   {
+    "kind": "reve",
+    "name": "final-reve-lora16-s345",
+    "cfg": {
+     "mode": "lora",
+     "rank": 16,
+     "alpha": 32,
+     "epochs": 30,
+     "ckpts": [
+      30
+     ],
+     "ea_order": "task"
+    },
+    "seeds": [
+     3,
+     4,
+     5
+    ]
+   },
+   {
+    "kind": "cnn",
+    "name": "final-inceptionmi-ea",
+    "cfg": {
+     "model": "inceptionmi"
+    },
+    "seeds": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5
+    ]
+   }
+  ],
+  "reve_merge": [
+   "final-reve-lora16",
+   "final-reve-lora16-s345",
+   "final-reve-lora16-s6"
+  ]
+ },
+ "stage_v15": {
+  "launcher": "track2/pop_known_permea.py::train_pe --split ALL",
+  "export_spec": "S=plain,F=plain,I=plain,R=plain",
+  "blobs_per_network": {
+   "shallow": 4,
+   "fbcnet": 8,
+   "inceptionmi": 6,
+   "reve": 6
+  }
+ },
+ "stage_pop": {
+  "launcher": "track2/runtype_modal.py::main, then track2/runtype_final.py rows=acq",
+  "runs": [
+   "rt-recol-s0",
+   "rt-recol-s3",
+   "rt-recol-s6",
+   "rt-recol-s9"
+  ],
+  "seed_sets": [
+   [
+    0,
+    1,
+    2
+   ],
+   [
+    3,
+    4,
+    5
+   ],
+   [
+    6,
+    7,
+    8
+   ],
+   [
+    9,
+    10,
+    11
+   ]
+  ],
+  "net": {
+   "streams": "osc+sh+slow",
+   "dc": true,
+   "joint": 0.0,
+   "fusion": "mean",
+   "stream_w": {
+    "slow": 0.5
+   },
+   "slow_d": 0,
+   "slow_jit": 0,
+   "slow_pool": 2,
+   "aug_recol": 0.5,
+   "aug_spat": 0.5,
+   "aug_spec": 0.5,
+   "balance": "person",
+   "ext": {
+    "shared": 0.3
+   },
+   "deterministic": true
+  },
+  "rt": {
+   "recol": 0.5
+  }
+ },
+ "stage_runid": {
+  "launcher": "track2/runid_modal.py::main",
+  "name": "q-spd1-t05",
+  "cfg": {
+   "kind": "spd",
+   "head": "eye",
+   "ext": [],
+   "p_frac": 1.0,
+   "n_sess": 12,
+   "per_run": 8,
+   "lr": 0.003,
+   "front_lr": 0.3,
+   "in_drop": 0.0,
+   "steps": 2000,
+   "evals": [
+    500,
+    1000
+   ],
+   "tau": 0.05,
+   "bands": [
+    [
+     38,
+     58
+    ]
+   ],
+   "deterministic": true
+  }
+ },
+ "stage_night": {
+  "launcher": "track2/v34_night_modal.py::main (training loop track2/v34_night_train.py)",
+  "fold": "ALL",
+  "seeds": [
+   0,
+   1,
+   2,
+   3
+  ],
+  "gpu": "NVIDIA A10",
+  "tries": 3,
+  "shipped_sha256": "3189dab22a30e9ea57cba761458561690b589767c36076e2cde28407187b94fd",
+  "night_port_cfg": {
+   "enc_cfg": {
+    "arch": "sf",
+    "S": 48,
+    "F1": 64,
+    "k": 25,
+    "pool": 75,
+    "stride": 15,
+    "D": 64,
+    "drop": 0.5,
+    "eps": 0.001,
+    "k0": 1.0
+   },
+   "train_cfg": {
+    "n_shuffle": 10,
+    "n_runshuffle": 10,
+    "task": 1,
+    "save_net": 1,
+    "ext": [],
+    "kinds": [
+     "pro"
+    ],
+    "nS": [
+     13
+    ],
+    "lam": 0,
+    "steps": 12000,
+    "aug_rot": 0.8,
+    "aug_stretch": 0.1,
+    "arch": "sf"
+   },
+   "full_prm": {
+    "cviews": [
+     "dc",
+     "bpt_1"
+    ],
+    "km": 2,
+    "wd": 2,
+    "a": 1,
+    "b": 4.5,
+    "n0": 10,
+    "hyb": 1,
+    "views": [
+     "bp",
+     "dc",
+     "bpt",
+     "slow",
+     "emb"
+    ],
+    "biters": 8,
+    "gb": 8,
+    "gb_div": 25,
+    "gw": 1,
+    "gviews": [
+     "bp",
+     "dc",
+     "bpt",
+     "psd",
+     "slow",
+     "ts",
+     "emb"
+    ],
+    "gvw": {
+     "emb": 3
+    },
+    "lam": {
+     "emb": 1.0
+    },
+    "spec": 14,
+    "hw": 0.4,
+    "ng": 30,
+    "kdiv": 6
+   },
+   "port_prm": {
+    "cviews": [],
+    "wd": 2,
+    "a": 1,
+    "b": 4.5,
+    "n0": 10,
+    "hyb": 1,
+    "views": [
+     "emb"
+    ],
+    "gviews": [],
+    "biters": 8,
+    "gw": 0,
+    "lam": {
+     "emb": 1.0
+    }
+   },
+   "m1_prm": {
+    "cviews": [
+     "dc",
+     "bpt_1"
+    ],
+    "km": 2,
+    "wd": 2,
+    "a": 1,
+    "b": 4.5,
+    "n0": 10,
+    "hyb": 1,
+    "views": [
+     "bp",
+     "dc",
+     "bpt",
+     "slow",
+     "emb"
+    ],
+    "biters": 8,
+    "gb": 8,
+    "gb_div": 25,
+    "gw": 0,
+    "gviews": [],
+    "gvw": {
+     "emb": 3
+    },
+    "lam": {
+     "emb": 1.0
+    },
+    "spec": 14,
+    "hw": 0.4,
+    "ng": 30,
+    "kdiv": 6
+   }
+  }
+ },
+ "release_of_the_shipped_zip": {
+  "repo": "gereonelvers/eeg-challenge-2026-track2-audit",
+  "tag": "track2-v34b"
+ }
+}

@@ -1,0 +1,11 @@
+.venv*/
+.cache/
+data/
+vendor/
+__pycache__/
+.pytest_cache/
+.DS_Store
+*.log
+artifacts/*/*/
+artifacts/*/*.zip
+reports/track2/.deep-modal-ledger.lock

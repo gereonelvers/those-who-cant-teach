@@ -1,0 +1,534 @@
+{
+ "local1-": {
+  "fbcnet-s200-201-202-203.pt": {
+   "tensors": 136,
+   "equal": 136,
+   "worst": 0.0,
+   "gpu_shipped": null,
+   "gpu_rebuilt": "NVIDIA A10G",
+   "seconds": [
+    373,
+    383
+   ]
+  },
+  "fbcnet-s204-205-206-207.pt": {
+   "tensors": 136,
+   "equal": 136,
+   "worst": 0.0,
+   "gpu_shipped": null,
+   "gpu_rebuilt": "NVIDIA A10G",
+   "seconds": [
+    404,
+    392
+   ]
+  },
+  "fbcnet-s208-209-210-211.pt": {
+   "tensors": 136,
+   "equal": 136,
+   "worst": 0.0,
+   "gpu_shipped": null,
+   "gpu_rebuilt": "NVIDIA A10G",
+   "seconds": [
+    378,
+    398
+   ]
+  },
+  "fbcnet-s212-213-214-215.pt": {
+   "tensors": 136,
+   "equal": 136,
+   "worst": 0.0,
+   "gpu_shipped": null,
+   "gpu_rebuilt": "NVIDIA A10G",
+   "seconds": [
+    389,
+    395
+   ]
+  },
+  "fbcnet-s300-301-302-303.pt": {
+   "tensors": 136,
+   "equal": 136,
+   "worst": 0.0,
+   "gpu_shipped": null,
+   "gpu_rebuilt": "NVIDIA A10G",
+   "seconds": [
+    391,
+    396
+   ]
+  },
+  "fbcnet-s304-305-306-307.pt": {
+   "tensors": 136,
+   "equal": 136,
+   "worst": 0.0,
+   "gpu_shipped": null,
+   "gpu_rebuilt": "NVIDIA A10G",
+   "seconds": [
+    361,
+    419
+   ]
+  },
+  "fbcnet-s308-309-310-311.pt": {
+   "tensors": 136,
+   "equal": 76,
+   "worst": 0.1579165980219841,
+   "gpu_shipped": null,
+   "gpu_rebuilt": "NVIDIA A10G",
+   "seconds": [
+    377,
+    422
+   ]
+  },
+  "fbcnet-s312-313-314-315.pt": {
+   "tensors": 136,
+   "equal": 76,
+   "worst": 0.16469596326351166,
+   "gpu_shipped": null,
+   "gpu_rebuilt": "NVIDIA A10G",
+   "seconds": [
+    381,
+    422
+   ]
+  },
+  "inceptionmi-s200-201.pt": {
+   "tensors": 274,
+   "equal": 16,
+   "worst": 465.00714111328125,
+   "gpu_shipped": null,
+   "gpu_rebuilt": "NVIDIA A10G",
+   "seconds": [
+    1218,
+    1240
+   ]
+  },
+  "inceptionmi-s202-203.pt": {
+   "tensors": 274,
+   "equal": 16,
+   "worst": 313.3946228027344,
+   "gpu_shipped": null,
+   "gpu_rebuilt": "NVIDIA A10G",
+   "seconds": [
+    1236,
+    1239
+   ]
+  },
+  "inceptionmi-s204-205.pt": {
+   "tensors": 274,
+   "equal": 16,
+   "worst": 299.88825607299805,
+   "gpu_shipped": null,
+   "gpu_rebuilt": "NVIDIA A10G",
+   "seconds": [
+    1222,
+    1237
+   ]
+  },
+  "inceptionmi-s300-301.pt": {
+   "tensors": 274,
+   "equal": 16,
+   "worst": 481.86705017089844,
+   "gpu_shipped": null,
+   "gpu_rebuilt": "NVIDIA A10G",
+   "seconds": [
+    1264,
+    1231
+   ]
+  },
+  "inceptionmi-s302-303.pt": {
+   "tensors": 274,
+   "equal": 16,
+   "worst": 314.74705505371094,
+   "gpu_shipped": null,
+   "gpu_rebuilt": "NVIDIA A10G",
+   "seconds": [
+    1235,
+    1230
+   ]
+  },
+  "inceptionmi-s304-305.pt": {
+   "tensors": 274,
+   "equal": 16,
+   "worst": 363.0450744628906,
+   "gpu_shipped": null,
+   "gpu_rebuilt": "NVIDIA A10G",
+   "seconds": [
+    1231,
+    1228
+   ]
+  },
+  "reve-s200-201.pt": {
+   "tensors": 378,
+   "equal": 0,
+   "worst": 0.5391875803470612,
+   "gpu_shipped": null,
+   "gpu_rebuilt": "NVIDIA A10G",
+   "seconds": [
+    1508,
+    1514
+   ]
+  },
+  "reve-s202-203.pt": {
+   "tensors": 378,
+   "equal": 0,
+   "worst": 0.603119283914566,
+   "gpu_shipped": null,
+   "gpu_rebuilt": "NVIDIA A10G",
+   "seconds": [
+    1511,
+    1518
+   ]
+  },
+  "reve-s204-205.pt": {
+   "tensors": 378,
+   "equal": 0,
+   "worst": 0.48184390366077423,
+   "gpu_shipped": null,
+   "gpu_rebuilt": "NVIDIA A10G",
+   "seconds": [
+    1494,
+    1519
+   ]
+  },
+  "reve-s300-301.pt": {
+   "tensors": 378,
+   "equal": 378,
+   "worst": 0.0,
+   "gpu_shipped": null,
+   "gpu_rebuilt": "NVIDIA A10G",
+   "seconds": [
+    1509,
+    1521
+   ]
+  },
+  "reve-s302-303.pt": {
+   "tensors": 378,
+   "equal": 378,
+   "worst": 0.0,
+   "gpu_shipped": null,
+   "gpu_rebuilt": "NVIDIA A10G",
+   "seconds": [
+    1515,
+    1519
+   ]
+  },
+  "reve-s304-305.pt": {
+   "tensors": 378,
+   "equal": 378,
+   "worst": 0.0,
+   "gpu_shipped": null,
+   "gpu_rebuilt": "NVIDIA A10G",
+   "seconds": [
+    1512,
+    1515
+   ]
+  },
+  "shallow-s200-201-202-203-204-205-206-207.pt": {
+   "tensors": 136,
+   "equal": 8,
+   "worst": 0.16362642869353294,
+   "gpu_shipped": null,
+   "gpu_rebuilt": "NVIDIA A10G",
+   "seconds": [
+    451,
+    447
+   ]
+  },
+  "shallow-s208-209-210-211-212-213-214-215.pt": {
+   "tensors": 136,
+   "equal": 8,
+   "worst": 0.30019357800483704,
+   "gpu_shipped": null,
+   "gpu_rebuilt": "NVIDIA A10G",
+   "seconds": [
+    452,
+    444
+   ]
+  },
+  "shallow-s300-301-302-303-304-305-306-307.pt": {
+   "tensors": 136,
+   "equal": 8,
+   "worst": 0.1478671133518219,
+   "gpu_shipped": null,
+   "gpu_rebuilt": "NVIDIA A10G",
+   "seconds": [
+    462,
+    454
+   ]
+  },
+  "shallow-s308-309-310-311-312-313-314-315.pt": {
+   "tensors": 136,
+   "equal": 8,
+   "worst": 0.3151725232601166,
+   "gpu_shipped": null,
+   "gpu_rebuilt": "NVIDIA A10G",
+   "seconds": [
+    388,
+    452
+   ]
+  }
+ },
+ "local2-": {
+  "fbcnet-s200-201-202-203.pt": {
+   "tensors": 136,
+   "equal": 76,
+   "worst": 0.10796627774834633,
+   "gpu_shipped": null,
+   "gpu_rebuilt": "NVIDIA A10G",
+   "seconds": [
+    373,
+    361
+   ]
+  },
+  "fbcnet-s204-205-206-207.pt": {
+   "tensors": 136,
+   "equal": 76,
+   "worst": 0.15032829158008099,
+   "gpu_shipped": null,
+   "gpu_rebuilt": "NVIDIA A10G",
+   "seconds": [
+    404,
+    361
+   ]
+  },
+  "fbcnet-s208-209-210-211.pt": {
+   "tensors": 136,
+   "equal": 76,
+   "worst": 0.1642472818493843,
+   "gpu_shipped": null,
+   "gpu_rebuilt": "NVIDIA A10G",
+   "seconds": [
+    378,
+    359
+   ]
+  },
+  "fbcnet-s212-213-214-215.pt": {
+   "tensors": 136,
+   "equal": 76,
+   "worst": 0.16959137842059135,
+   "gpu_shipped": null,
+   "gpu_rebuilt": "NVIDIA A10G",
+   "seconds": [
+    389,
+    357
+   ]
+  },
+  "fbcnet-s300-301-302-303.pt": {
+   "tensors": 136,
+   "equal": 76,
+   "worst": 0.15158039331436157,
+   "gpu_shipped": null,
+   "gpu_rebuilt": "NVIDIA A10G",
+   "seconds": [
+    391,
+    357
+   ]
+  },
+  "fbcnet-s304-305-306-307.pt": {
+   "tensors": 136,
+   "equal": 76,
+   "worst": 0.189970500767231,
+   "gpu_shipped": null,
+   "gpu_rebuilt": "NVIDIA A10G",
+   "seconds": [
+    361,
+    356
+   ]
+  },
+  "fbcnet-s308-309-310-311.pt": {
+   "tensors": 136,
+   "equal": 76,
+   "worst": 0.17081225663423538,
+   "gpu_shipped": null,
+   "gpu_rebuilt": "NVIDIA A10G",
+   "seconds": [
+    377,
+    358
+   ]
+  },
+  "fbcnet-s312-313-314-315.pt": {
+   "tensors": 136,
+   "equal": 76,
+   "worst": 0.16250921785831451,
+   "gpu_shipped": null,
+   "gpu_rebuilt": "NVIDIA A10G",
+   "seconds": [
+    381,
+    356
+   ]
+  },
+  "inceptionmi-s200-201.pt": {
+   "tensors": 274,
+   "equal": 16,
+   "worst": 598.6248779296875,
+   "gpu_shipped": null,
+   "gpu_rebuilt": "NVIDIA A10G",
+   "seconds": [
+    1218,
+    1221
+   ]
+  },
+  "inceptionmi-s202-203.pt": {
+   "tensors": 274,
+   "equal": 16,
+   "worst": 371.39417266845703,
+   "gpu_shipped": null,
+   "gpu_rebuilt": "NVIDIA A10G",
+   "seconds": [
+    1236,
+    1221
+   ]
+  },
+  "inceptionmi-s204-205.pt": {
+   "tensors": 274,
+   "equal": 16,
+   "worst": 382.1540069580078,
+   "gpu_shipped": null,
+   "gpu_rebuilt": "NVIDIA A10G",
+   "seconds": [
+    1222,
+    1221
+   ]
+  },
+  "inceptionmi-s300-301.pt": {
+   "tensors": 274,
+   "equal": 16,
+   "worst": 378.32232666015625,
+   "gpu_shipped": null,
+   "gpu_rebuilt": "NVIDIA A10G",
+   "seconds": [
+    1264,
+    1221
+   ]
+  },
+  "inceptionmi-s302-303.pt": {
+   "tensors": 274,
+   "equal": 16,
+   "worst": 343.39807510375977,
+   "gpu_shipped": null,
+   "gpu_rebuilt": "NVIDIA A10G",
+   "seconds": [
+    1235,
+    1222
+   ]
+  },
+  "inceptionmi-s304-305.pt": {
+   "tensors": 274,
+   "equal": 16,
+   "worst": 466.5071105957031,
+   "gpu_shipped": null,
+   "gpu_rebuilt": "NVIDIA A10G",
+   "seconds": [
+    1231,
+    1223
+   ]
+  },
+  "reve-s200-201.pt": {
+   "tensors": 378,
+   "equal": 0,
+   "worst": 0.5584109090268612,
+   "gpu_shipped": null,
+   "gpu_rebuilt": "NVIDIA A10G",
+   "seconds": [
+    1508,
+    1513
+   ]
+  },
+  "reve-s202-203.pt": {
+   "tensors": 378,
+   "equal": 0,
+   "worst": 0.6051185131072998,
+   "gpu_shipped": null,
+   "gpu_rebuilt": "NVIDIA A10G",
+   "seconds": [
+    1511,
+    1512
+   ]
+  },
+  "reve-s204-205.pt": {
+   "tensors": 378,
+   "equal": 0,
+   "worst": 0.43255478143692017,
+   "gpu_shipped": null,
+   "gpu_rebuilt": "NVIDIA A10G",
+   "seconds": [
+    1494,
+    1512
+   ]
+  },
+  "reve-s300-301.pt": {
+   "tensors": 378,
+   "equal": 0,
+   "worst": 0.6010722517967224,
+   "gpu_shipped": null,
+   "gpu_rebuilt": "NVIDIA A10G",
+   "seconds": [
+    1509,
+    1512
+   ]
+  },
+  "reve-s302-303.pt": {
+   "tensors": 378,
+   "equal": 0,
+   "worst": 0.44805602356791496,
+   "gpu_shipped": null,
+   "gpu_rebuilt": "NVIDIA A10G",
+   "seconds": [
+    1515,
+    1512
+   ]
+  },
+  "reve-s304-305.pt": {
+   "tensors": 378,
+   "equal": 0,
+   "worst": 0.4702855795621872,
+   "gpu_shipped": null,
+   "gpu_rebuilt": "NVIDIA A10G",
+   "seconds": [
+    1512,
+    1512
+   ]
+  },
+  "shallow-s200-201-202-203-204-205-206-207.pt": {
+   "tensors": 136,
+   "equal": 8,
+   "worst": 0.2142723649740219,
+   "gpu_shipped": null,
+   "gpu_rebuilt": "NVIDIA A10G",
+   "seconds": [
+    451,
+    423
+   ]
+  },
+  "shallow-s208-209-210-211-212-213-214-215.pt": {
+   "tensors": 136,
+   "equal": 8,
+   "worst": 0.23183678183704615,
+   "gpu_shipped": null,
+   "gpu_rebuilt": "NVIDIA A10G",
+   "seconds": [
+    452,
+    414
+   ]
+  },
+  "shallow-s300-301-302-303-304-305-306-307.pt": {
+   "tensors": 136,
+   "equal": 8,
+   "worst": 0.2198650622740388,
+   "gpu_shipped": null,
+   "gpu_rebuilt": "NVIDIA A10G",
+   "seconds": [
+    462,
+    411
+   ]
+  },
+  "shallow-s308-309-310-311-312-313-314-315.pt": {
+   "tensors": 136,
+   "equal": 8,
+   "worst": 0.278396874666214,
+   "gpu_shipped": null,
+   "gpu_rebuilt": "NVIDIA A10G",
+   "seconds": [
+    388,
+    414
+   ]
+  }
+ }
+}

@@ -1,0 +1,7 @@
+# build context of docker/Dockerfile.track2-audit (the only Dockerfile here): the two lock files and track2/ only.
+# Builders without BuildKit read this file; BuildKit reads docker/Dockerfile.track2-audit.dockerignore (same content).
+*
+!requirements-lock.txt
+!requirements-official2-lock.txt
+!track2/
+track2/**/__pycache__

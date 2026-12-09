@@ -1,0 +1,578 @@
+{
+ "smoke1-pnpl-proteus-gated-v34b": {
+  "rebuilt": "smoke1-pnpl-proteus-gated-v34b",
+  "shipped": "pnpl-proteus-gated-v34b",
+  "probs": {
+   "gpu": "NVIDIA A100-SXM4-40GB",
+   "torch": "2.14.0+cu130",
+   "sha256": {
+    "pnpl-proteus-gated-v34b": "71ea0de5a617d094306cafb42d90b9a577e63c1772de085891f31b0b67797d0d",
+    "smoke1-pnpl-proteus-gated-v34b": "a3ded1e1fdef6283518dff41a80be3fab2e6d467d645429319f919a68c747767"
+   },
+   "rebuilt_vs_shipped": {
+    "chrono": {
+     "windows": 2655,
+     "decisions_differ": 0,
+     "mean_abs_dp": 0.0018245902071563084,
+     "max_abs_dp": 0.03603400000000001,
+     "in_sample_accuracy": [
+      0.9996233521657251,
+      0.9996233521657251
+     ]
+    },
+    "shuffle": {
+     "windows": 2655,
+     "decisions_differ": 0,
+     "mean_abs_dp": 0.0021001821720025107,
+     "max_abs_dp": 0.036900000000000044,
+     "in_sample_accuracy": [
+      1.0,
+      1.0
+     ]
+    }
+   },
+   "shipped_vs_shipped_again": {
+    "chrono": {
+     "windows": 2655,
+     "decisions_differ": 0,
+     "mean_abs_dp": 0.0,
+     "max_abs_dp": 0.0,
+     "in_sample_accuracy": [
+      0.9996233521657251,
+      0.9996233521657251
+     ]
+    },
+    "shuffle": {
+     "windows": 2655,
+     "decisions_differ": 0,
+     "mean_abs_dp": 0.0,
+     "max_abs_dp": 0.0,
+     "in_sample_accuracy": [
+      1.0,
+      1.0
+     ]
+    }
+   }
+  },
+  "stress": {
+   "cases": 27,
+   "passed": 27,
+   "failed": [],
+   "min_agree": 0.938
+  },
+  "zipdiff": {
+   "sha256": {
+    "pnpl-proteus-gated-v34b": "71ea0de5a617d094306cafb42d90b9a577e63c1772de085891f31b0b67797d0d",
+    "smoke1-pnpl-proteus-gated-v34b": "a3ded1e1fdef6283518dff41a80be3fab2e6d467d645429319f919a68c747767"
+   },
+   "bytes": {
+    "pnpl-proteus-gated-v34b": 556969243,
+    "smoke1-pnpl-proteus-gated-v34b": 557026290
+   },
+   "members": {
+    "REVE_LICENSE.txt": "equal",
+    "REVE_NOTICE.txt": "equal",
+    "fbcnet.pt": "bytes differ",
+    "inceptionmi.pt": "bytes differ",
+    "model_card.json": "bytes differ",
+    "night.pt": "bytes differ",
+    "pcond.pt": "bytes differ",
+    "pop.pt": "bytes differ",
+    "reve_lora.pt": "bytes differ",
+    "submission.py": "equal",
+    "weights.npz": "bytes differ"
+   },
+   "arrays": {
+    "total": 141,
+    "equal": 5,
+    "differ": 136,
+    "only_in_one": [],
+    "by_prefix_equal_differ": {
+     "deep": [
+      1,
+      9
+     ],
+     "rec": [
+      1,
+      5
+     ],
+     "rid": [
+      2,
+      6
+     ],
+     "wm": [
+      1,
+      4
+     ],
+     "aug": [
+      0,
+      4
+     ],
+     "erp": [
+      0,
+      18
+     ],
+     "le@0-2": [
+      0,
+      9
+     ],
+     "le@2-4": [
+      0,
+      9
+     ],
+     "le": [
+      0,
+      36
+     ],
+     "router": [
+      0,
+      4
+     ],
+     "state": [
+      0,
+      2
+     ],
+     "tsg": [
+      0,
+      20
+     ],
+     "wmap": [
+      0,
+      10
+     ]
+    },
+    "largest_relative_difference": 10.438555927120653
+   },
+   "networks": {
+    "fbcnet.pt": {
+     "file_equal": false,
+     "tensors": 137,
+     "tensors_equal": 73,
+     "largest_abs_difference": 0.12635065615177155
+    },
+    "inceptionmi.pt": {
+     "file_equal": false,
+     "tensors": 733,
+     "tensors_equal": 1,
+     "largest_abs_difference": 616.9447021484375
+    },
+    "night.pt": {
+     "file_equal": false,
+     "tensors": 61,
+     "tensors_equal": 13,
+     "largest_abs_difference": 4.77188777923584
+    },
+    "pcond.pt": {
+     "file_equal": false,
+     "tensors": 4239,
+     "tensors_equal": 290,
+     "largest_abs_difference": 669.6136093139648
+    },
+    "pop.pt": {
+     "file_equal": false,
+     "tensors": 19,
+     "tensors_equal": 7,
+     "largest_abs_difference": 2.883373737335205
+    },
+    "reve_lora.pt": {
+     "file_equal": false,
+     "tensors": 1094,
+     "tensors_equal": 2,
+     "largest_abs_difference": 0.14385097846388817
+    }
+   },
+   "config_leaves_that_differ": [
+    "deep_source",
+    "fbc_source",
+    "fit.night_sha256",
+    "fit.night_source",
+    "fit.rec_R",
+    "fit.router_prior_mass",
+    "inc_source",
+    "pcond2_source",
+    "pop_source",
+    "reve_source",
+    "rid_source",
+    "rid_train.gpu",
+    "rid_train.run",
+    "router_bias"
+   ],
+   "submission_py_equal": true
+  }
+ },
+ "local1-pnpl-proteus-gated-v34b": {
+  "rebuilt": "local1-pnpl-proteus-gated-v34b",
+  "shipped": "pnpl-proteus-gated-v34b",
+  "probs": {
+   "gpu": "NVIDIA A100-SXM4-40GB",
+   "torch": "2.14.0+cu130",
+   "sha256": {
+    "pnpl-proteus-gated-v34b": "71ea0de5a617d094306cafb42d90b9a577e63c1772de085891f31b0b67797d0d",
+    "local1-pnpl-proteus-gated-v34b": "820cf5d7b76bccf3c7c2c042f6b4d3545a7a1eaab8189a33195ae111a09a732b"
+   },
+   "rebuilt_vs_shipped": {
+    "chrono": {
+     "windows": 2655,
+     "decisions_differ": 0,
+     "mean_abs_dp": 0.0007984246076585058,
+     "max_abs_dp": 0.026163000000000047,
+     "in_sample_accuracy": [
+      0.9996233521657251,
+      0.9996233521657251
+     ]
+    },
+    "shuffle": {
+     "windows": 2655,
+     "decisions_differ": 0,
+     "mean_abs_dp": 0.000900182423101067,
+     "max_abs_dp": 0.019316,
+     "in_sample_accuracy": [
+      1.0,
+      1.0
+     ]
+    }
+   },
+   "shipped_vs_shipped_again": {
+    "chrono": {
+     "windows": 2655,
+     "decisions_differ": 0,
+     "mean_abs_dp": 0.0,
+     "max_abs_dp": 0.0,
+     "in_sample_accuracy": [
+      0.9996233521657251,
+      0.9996233521657251
+     ]
+    },
+    "shuffle": {
+     "windows": 2655,
+     "decisions_differ": 0,
+     "mean_abs_dp": 0.0,
+     "max_abs_dp": 0.0,
+     "in_sample_accuracy": [
+      1.0,
+      1.0
+     ]
+    }
+   }
+  },
+  "stress": {
+   "cases": 27,
+   "passed": 27,
+   "failed": [],
+   "min_agree": 0.938
+  },
+  "zipdiff": {
+   "sha256": {
+    "pnpl-proteus-gated-v34b": "71ea0de5a617d094306cafb42d90b9a577e63c1772de085891f31b0b67797d0d",
+    "local1-pnpl-proteus-gated-v34b": "820cf5d7b76bccf3c7c2c042f6b4d3545a7a1eaab8189a33195ae111a09a732b"
+   },
+   "bytes": {
+    "pnpl-proteus-gated-v34b": 556969243,
+    "local1-pnpl-proteus-gated-v34b": 556979765
+   },
+   "members": {
+    "REVE_LICENSE.txt": "equal",
+    "REVE_NOTICE.txt": "equal",
+    "fbcnet.pt": "bytes differ",
+    "inceptionmi.pt": "bytes differ",
+    "model_card.json": "bytes differ",
+    "night.pt": "bytes differ",
+    "pcond.pt": "bytes differ",
+    "pop.pt": "bytes differ",
+    "reve_lora.pt": "bytes differ",
+    "submission.py": "equal",
+    "weights.npz": "bytes differ"
+   },
+   "arrays": {
+    "total": 141,
+    "equal": 11,
+    "differ": 130,
+    "only_in_one": [],
+    "by_prefix_equal_differ": {
+     "deep": [
+      1,
+      9
+     ],
+     "rec": [
+      1,
+      5
+     ],
+     "rid": [
+      8,
+      0
+     ],
+     "wm": [
+      1,
+      4
+     ],
+     "aug": [
+      0,
+      4
+     ],
+     "erp": [
+      0,
+      18
+     ],
+     "le@0-2": [
+      0,
+      9
+     ],
+     "le@2-4": [
+      0,
+      9
+     ],
+     "le": [
+      0,
+      36
+     ],
+     "router": [
+      0,
+      4
+     ],
+     "state": [
+      0,
+      2
+     ],
+     "tsg": [
+      0,
+      20
+     ],
+     "wmap": [
+      0,
+      10
+     ]
+    },
+    "largest_relative_difference": 10.438555927120653
+   },
+   "networks": {
+    "fbcnet.pt": {
+     "file_equal": false,
+     "tensors": 137,
+     "tensors_equal": 73,
+     "largest_abs_difference": 0.13108782470226288
+    },
+    "inceptionmi.pt": {
+     "file_equal": false,
+     "tensors": 733,
+     "tensors_equal": 1,
+     "largest_abs_difference": 435.7983703613281
+    },
+    "night.pt": {
+     "file_equal": false,
+     "tensors": 61,
+     "tensors_equal": 13,
+     "largest_abs_difference": 3.301534414291382
+    },
+    "pcond.pt": {
+     "file_equal": false,
+     "tensors": 4239,
+     "tensors_equal": 1551,
+     "largest_abs_difference": 481.86705017089844
+    },
+    "pop.pt": {
+     "file_equal": false,
+     "tensors": 19,
+     "tensors_equal": 7,
+     "largest_abs_difference": 2.3915523141622543
+    },
+    "reve_lora.pt": {
+     "file_equal": false,
+     "tensors": 1094,
+     "tensors_equal": 2,
+     "largest_abs_difference": 0.10164243611507118
+    }
+   },
+   "config_leaves_that_differ": [
+    "deep_source",
+    "fbc_source",
+    "fit.night_sha256",
+    "fit.night_source",
+    "fit.rec_R",
+    "fit.router_prior_mass",
+    "inc_source",
+    "pcond2_source",
+    "pop_source",
+    "reve_source",
+    "rid_source",
+    "rid_train.gpu",
+    "rid_train.run",
+    "router_bias"
+   ],
+   "submission_py_equal": true
+  }
+ },
+ "local2-pnpl-proteus-gated-v34b": {
+  "rebuilt": "local2-pnpl-proteus-gated-v34b",
+  "shipped": "pnpl-proteus-gated-v34b",
+  "probs": {
+   "gpu": "NVIDIA A100-SXM4-40GB",
+   "torch": "2.14.0+cu130",
+   "sha256": {
+    "pnpl-proteus-gated-v34b": "71ea0de5a617d094306cafb42d90b9a577e63c1772de085891f31b0b67797d0d",
+    "local2-pnpl-proteus-gated-v34b": "0da1b0a49b703446df6c5dfcb2dd20b0809207e6298626e745147b7d0a386da8"
+   },
+   "rebuilt_vs_shipped": {
+    "chrono": {
+     "windows": 2655,
+     "decisions_differ": 0,
+     "mean_abs_dp": 0.001001245072190835,
+     "max_abs_dp": 0.03365299999999993,
+     "in_sample_accuracy": [
+      0.9996233521657251,
+      0.9996233521657251
+     ]
+    },
+    "shuffle": {
+     "windows": 2655,
+     "decisions_differ": 0,
+     "mean_abs_dp": 0.0016027230382925296,
+     "max_abs_dp": 0.04470299999999994,
+     "in_sample_accuracy": [
+      1.0,
+      1.0
+     ]
+    }
+   }
+  },
+  "zipdiff": {
+   "sha256": {
+    "pnpl-proteus-gated-v34b": "71ea0de5a617d094306cafb42d90b9a577e63c1772de085891f31b0b67797d0d",
+    "local2-pnpl-proteus-gated-v34b": "0da1b0a49b703446df6c5dfcb2dd20b0809207e6298626e745147b7d0a386da8"
+   },
+   "bytes": {
+    "pnpl-proteus-gated-v34b": 556969243,
+    "local2-pnpl-proteus-gated-v34b": 557000109
+   },
+   "members": {
+    "REVE_LICENSE.txt": "equal",
+    "REVE_NOTICE.txt": "equal",
+    "fbcnet.pt": "bytes differ",
+    "inceptionmi.pt": "bytes differ",
+    "model_card.json": "bytes differ",
+    "night.pt": "bytes differ",
+    "pcond.pt": "bytes differ",
+    "pop.pt": "bytes differ",
+    "reve_lora.pt": "bytes differ",
+    "submission.py": "equal",
+    "weights.npz": "bytes differ"
+   },
+   "arrays": {
+    "total": 141,
+    "equal": 4,
+    "differ": 137,
+    "only_in_one": [],
+    "by_prefix_equal_differ": {
+     "rec": [
+      1,
+      5
+     ],
+     "rid": [
+      2,
+      6
+     ],
+     "wm": [
+      1,
+      4
+     ],
+     "aug": [
+      0,
+      4
+     ],
+     "deep": [
+      0,
+      10
+     ],
+     "erp": [
+      0,
+      18
+     ],
+     "le@0-2": [
+      0,
+      9
+     ],
+     "le@2-4": [
+      0,
+      9
+     ],
+     "le": [
+      0,
+      36
+     ],
+     "router": [
+      0,
+      4
+     ],
+     "state": [
+      0,
+      2
+     ],
+     "tsg": [
+      0,
+      20
+     ],
+     "wmap": [
+      0,
+      10
+     ]
+    },
+    "largest_relative_difference": 10.438555927120653
+   },
+   "networks": {
+    "fbcnet.pt": {
+     "file_equal": false,
+     "tensors": 137,
+     "tensors_equal": 72,
+     "largest_abs_difference": 0.14986443519592285
+    },
+    "inceptionmi.pt": {
+     "file_equal": false,
+     "tensors": 733,
+     "tensors_equal": 0,
+     "largest_abs_difference": 731.0744171142578
+    },
+    "night.pt": {
+     "file_equal": false,
+     "tensors": 61,
+     "tensors_equal": 11,
+     "largest_abs_difference": 2.57503604888916
+    },
+    "pcond.pt": {
+     "file_equal": false,
+     "tensors": 4239,
+     "tensors_equal": 288,
+     "largest_abs_difference": 598.6248779296875
+    },
+    "pop.pt": {
+     "file_equal": false,
+     "tensors": 19,
+     "tensors_equal": 6,
+     "largest_abs_difference": 2.381435140967369
+    },
+    "reve_lora.pt": {
+     "file_equal": false,
+     "tensors": 1094,
+     "tensors_equal": 1,
+     "largest_abs_difference": 0.11913809925317764
+    }
+   },
+   "config_leaves_that_differ": [
+    "deep_source",
+    "fbc_source",
+    "fit.night_sha256",
+    "fit.night_source",
+    "fit.rec_R",
+    "fit.router_prior_mass",
+    "fit.wm_prior_rel_diff_to_teacher",
+    "inc_source",
+    "pcond2_source",
+    "pop_source",
+    "reve_source",
+    "rid_source",
+    "rid_train.gpu",
+    "rid_train.run",
+    "router_bias"
+   ],
+   "submission_py_equal": true
+  }
+ }
+}

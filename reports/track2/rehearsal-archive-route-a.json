@@ -1,0 +1,276 @@
+{
+ "what": "Rehearsal of route A (one machine, one GPU, no Modal) from the audit archive, second run, 26 November 2026 (REHEARSAL_RESULTS.md, section 4.2)",
+ "command": "bash scripts/reproduce_local.sh --prefix audit-local- --stress",
+ "start_utc": "2026-11-26T03:40:00Z",
+ "end_utc": "2026-11-26T13:48:19Z",
+ "exit": 0,
+ "gpu": [
+  {
+   "driver": "610.57.04",
+   "index": "0",
+   "memory": "23028 MiB",
+   "name": "NVIDIA A10"
+  }
+ ],
+ "windows_sha256": "6030e45a05f6f67a64b962756d6d04beef8afa6eb1c8ae8a60fdb3c5a6eaed5e",
+ "packages": {
+  "pnpl-proteus-gated-v34b": {
+   "zip": "artifacts/track2/repro/audit-local-pnpl-proteus-gated-v34b.zip",
+   "exists": true,
+   "bytes": 556992114,
+   "sha256": "effe468e8d450e13e9dc9e1811c66039798bb0ac7c658375a05aa6d7ed3ccfa9",
+   "shipped_sha256": "71ea0de5a617d094306cafb42d90b9a577e63c1772de085891f31b0b67797d0d",
+   "compare": {
+    "agreement": 1.0,
+    "max_abs_dp": 0.006363321006516931,
+    "mean_abs_dp": 0.0003077217922405428,
+    "in_sample_shipped": 99.96279761904762,
+    "in_sample_rebuilt": 99.96279761904762
+   }
+  }
+ },
+ "stages": [
+  {
+   "stage": "data",
+   "start_utc": "2026-11-26T03:40:03Z",
+   "end_utc": "2026-11-26T03:41:23Z",
+   "seconds": "80",
+   "exit": "0"
+  },
+  {
+   "stage": "corpus",
+   "start_utc": "2026-11-26T03:41:23Z",
+   "end_utc": "2026-11-26T04:20:43Z",
+   "seconds": "2360",
+   "exit": "0"
+  },
+  {
+   "stage": "deep",
+   "start_utc": "2026-11-26T04:20:43Z",
+   "end_utc": "2026-11-26T05:35:50Z",
+   "seconds": "4507",
+   "exit": "0"
+  },
+  {
+   "stage": "personal",
+   "start_utc": "2026-11-26T05:35:50Z",
+   "end_utc": "2026-11-26T05:35:50Z",
+   "seconds": "0",
+   "exit": "0"
+  },
+  {
+   "stage": "pdeep",
+   "start_utc": "2026-11-26T05:35:50Z",
+   "end_utc": "2026-11-26T05:35:50Z",
+   "seconds": "0",
+   "exit": "0"
+  },
+  {
+   "stage": "pcond",
+   "start_utc": "2026-11-26T05:35:50Z",
+   "end_utc": "2026-11-26T05:35:50Z",
+   "seconds": "0",
+   "exit": "0"
+  },
+  {
+   "stage": "v15",
+   "start_utc": "2026-11-26T05:35:50Z",
+   "end_utc": "2026-11-26T11:37:29Z",
+   "seconds": "21699",
+   "exit": "0"
+  },
+  {
+   "stage": "pop",
+   "start_utc": "2026-11-26T11:37:29Z",
+   "end_utc": "2026-11-26T13:01:54Z",
+   "seconds": "5065",
+   "exit": "0"
+  },
+  {
+   "stage": "runid",
+   "start_utc": "2026-11-26T13:01:54Z",
+   "end_utc": "2026-11-26T13:04:31Z",
+   "seconds": "157",
+   "exit": "0"
+  },
+  {
+   "stage": "night",
+   "start_utc": "2026-11-26T13:04:31Z",
+   "end_utc": "2026-11-26T13:18:29Z",
+   "seconds": "838",
+   "exit": "0"
+  },
+  {
+   "stage": "package",
+   "start_utc": "2026-11-26T13:18:29Z",
+   "end_utc": "2026-11-26T13:23:24Z",
+   "seconds": "295",
+   "exit": "0"
+  },
+  {
+   "stage": "compare",
+   "start_utc": "2026-11-26T13:23:24Z",
+   "end_utc": "2026-11-26T13:40:27Z",
+   "seconds": "1023",
+   "exit": "0"
+  },
+  {
+   "stage": "stress",
+   "start_utc": "2026-11-26T13:40:27Z",
+   "end_utc": "2026-11-26T13:48:18Z",
+   "seconds": "471",
+   "exit": "0"
+  }
+ ],
+ "stress": {
+  "cases": 27,
+  "passed": 27,
+  "min_agree": 0.938,
+  "source": "the run log: 'audit-local-pnpl-proteus-gated-v34b.zip 27/27 ok min agree 0.938 []'"
+ },
+ "night_train": {
+  "0": {
+   "kind": "mine",
+   "person": "ALL",
+   "seed": 0,
+   "gpu": "NVIDIA A10",
+   "torch": "2.14.0+cu130",
+   "cfg": {
+    "n_shuffle": 10,
+    "n_runshuffle": 10,
+    "task": 1,
+    "save_net": 1,
+    "ext": [],
+    "kinds": [
+     "pro"
+    ],
+    "nS": [
+     13
+    ],
+    "lam": 0,
+    "steps": 12000,
+    "aug_rot": 0.8,
+    "aug_stretch": 0.1,
+    "arch": "sf"
+   },
+   "data_sha256": "6030e45a05f6f67a64b962756d6d04beef8afa6eb1c8ae8a60fdb3c5a6eaed5e",
+   "train_s": [
+    188
+   ],
+   "seconds": 189
+  },
+  "1": {
+   "kind": "mine",
+   "person": "ALL",
+   "seed": 1,
+   "gpu": "NVIDIA A10",
+   "torch": "2.14.0+cu130",
+   "cfg": {
+    "n_shuffle": 10,
+    "n_runshuffle": 10,
+    "task": 1,
+    "save_net": 1,
+    "ext": [],
+    "kinds": [
+     "pro"
+    ],
+    "nS": [
+     13
+    ],
+    "lam": 0,
+    "steps": 12000,
+    "aug_rot": 0.8,
+    "aug_stretch": 0.1,
+    "arch": "sf"
+   },
+   "data_sha256": "6030e45a05f6f67a64b962756d6d04beef8afa6eb1c8ae8a60fdb3c5a6eaed5e",
+   "train_s": [
+    189
+   ],
+   "seconds": 190
+  },
+  "2": {
+   "kind": "mine",
+   "person": "ALL",
+   "seed": 2,
+   "gpu": "NVIDIA A10",
+   "torch": "2.14.0+cu130",
+   "cfg": {
+    "n_shuffle": 10,
+    "n_runshuffle": 10,
+    "task": 1,
+    "save_net": 1,
+    "ext": [],
+    "kinds": [
+     "pro"
+    ],
+    "nS": [
+     13
+    ],
+    "lam": 0,
+    "steps": 12000,
+    "aug_rot": 0.8,
+    "aug_stretch": 0.1,
+    "arch": "sf"
+   },
+   "data_sha256": "6030e45a05f6f67a64b962756d6d04beef8afa6eb1c8ae8a60fdb3c5a6eaed5e",
+   "train_s": [
+    190
+   ],
+   "seconds": 191
+  },
+  "3": {
+   "kind": "mine",
+   "person": "ALL",
+   "seed": 3,
+   "gpu": "NVIDIA A10",
+   "torch": "2.14.0+cu130",
+   "cfg": {
+    "n_shuffle": 10,
+    "n_runshuffle": 10,
+    "task": 1,
+    "save_net": 1,
+    "ext": [],
+    "kinds": [
+     "pro"
+    ],
+    "nS": [
+     13
+    ],
+    "lam": 0,
+    "steps": 12000,
+    "aug_rot": 0.8,
+    "aug_stretch": 0.1,
+    "arch": "sf"
+   },
+   "data_sha256": "6030e45a05f6f67a64b962756d6d04beef8afa6eb1c8ae8a60fdb3c5a6eaed5e",
+   "train_s": [
+    189
+   ],
+   "seconds": 190
+  }
+ },
+ "night_check": {
+  "blob": {
+   "shipped": "/work/pnpl-track2-audit-1060839/artifacts/track2/night-v34-all.pt",
+   "shipped_sha256": "3189dab22a30e9ea57cba761458561690b589767c36076e2cde28407187b94fd",
+   "rebuilt": "/work/pnpl-track2-audit-1060839/artifacts/track2/night/audit-local-v34/night-v34-all.pt",
+   "rebuilt_sha256": "3189dab22a30e9ea57cba761458561690b589767c36076e2cde28407187b94fd",
+   "records": 67,
+   "records_that_differ": [],
+   "same_record_names": true,
+   "serialization_id": {
+    "shipped": "1041168168755332644105634406110240228835",
+    "rebuilt": "1041168168755332644105634406110240228835"
+   },
+   "file_identical": true,
+   "content_identical": true,
+   "tensors": 61,
+   "entries": 67,
+   "entries_that_differ": [],
+   "largest_difference_by_group": {},
+   "encoders_that_differ": [],
+   "all_entries_equal": true
+  }
+ }
+}

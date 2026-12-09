@@ -1,0 +1,6 @@
+# build context of docker/Dockerfile.track2-audit: the two lock files and track2/ (for the launchers' image pins) only
+*
+!requirements-lock.txt
+!requirements-official2-lock.txt
+!track2/
+track2/**/__pycache__

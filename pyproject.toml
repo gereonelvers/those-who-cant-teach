@@ -1,0 +1,10 @@
+[project]
+name = "pnpl-eeg-challenge-2026-track2-audit"
+version = "1.0.0"
+description = "Audit export: training and inference code of PNPL's Track 2 (PROTEUS) submission 1060839, EEG Foundation Challenge 2026"
+requires-python = ">=3.13,<3.14"
+# The environments are installed from the lock files by scripts/bootstrap.sh; nothing is installed from this file.
+
+[tool.pytest.ini_options]
+pythonpath = [".", "vendor/competition"]
+testpaths = ["tests"]

@@ -1,0 +1,7 @@
+This package contains a Derivative Model of REVE (checkpoint brain-bzh/reve-base, Hugging Face snapshot
+dc2a075c287bb2f6c04ee5875bd79535a0f7dba6; Copyright (c) 2026 Institut Mines-Telecom Atlantique Bretagne-Pays de la
+Loire (IMT Atlantique)), subject to the REVE Responsible Use License v1.0 (REVE_LICENSE.txt in this archive).
+It is a MODIFIED version, not an official REVE release: low-rank adapters (LoRA, rank 16) on the encoder's linear
+layers and new classification heads were trained by team PNPL on the PROTEUS BCI dataset (NEMAR nm000290) for the
+EEG/EMG Foundation Challenge 2026, Track 02. The adapter and head weights are in reve_lora.pt and pcond.pt; the
+unmodified base weights are not included. Reference: arXiv:2510.21585.

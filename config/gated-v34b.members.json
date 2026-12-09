@@ -1,0 +1,60 @@
+{
+ "zip_sha256": "71ea0de5a617d094306cafb42d90b9a577e63c1772de085891f31b0b67797d0d",
+ "members": [
+  {
+   "name": "submission.py",
+   "bytes": 199097,
+   "sha256": "d591695daf9821e2e9d0913e35d6163ac8de5e6fee9b6b6dda20d3283e6b741d"
+  },
+  {
+   "name": "weights.npz",
+   "bytes": 33153266,
+   "sha256": "8fdcdb34d0d906a761f0d69786d0775a794168afe4c0096e854e8a34d06a3a24"
+  },
+  {
+   "name": "model_card.json",
+   "bytes": 19690,
+   "sha256": "00e7784eae4bcbede5deab29aa1cb91197a59f9610e89ac672d25671acf4b25e"
+  },
+  {
+   "name": "REVE_LICENSE.txt",
+   "bytes": 17760,
+   "sha256": "cda77c38a1fcf002009678642608748f221458f83bc5ee3944f1e0c83939cd96"
+  },
+  {
+   "name": "REVE_NOTICE.txt",
+   "bytes": 740,
+   "sha256": "c70e87d985b0d83ebb5d52bafe8f830277425a2dd42bd42b2650a98f5491abdf"
+  },
+  {
+   "name": "fbcnet.pt",
+   "bytes": 621235,
+   "sha256": "19fa4317e2b219f5f3ba832f8909a595b2646f0d2477a6e3ae465d249f29ce3c"
+  },
+  {
+   "name": "inceptionmi.pt",
+   "bytes": 105756557,
+   "sha256": "f2d96da1d7348746c611cacec1f82f5a4a697178effcd7851aee1b240690e3ff"
+  },
+  {
+   "name": "pcond.pt",
+   "bytes": 387923620,
+   "sha256": "7180eb28cdda57626537e37c3c77f7a455fd81eaa89516512d6c5d552f9fb8c6"
+  },
+  {
+   "name": "pop.pt",
+   "bytes": 2253510,
+   "sha256": "6c3a98a49158da96aac83c9a5ee0dc43f7ce6d3e72865fd87b6758f98825e54e"
+  },
+  {
+   "name": "reve_lora.pt",
+   "bytes": 69741973,
+   "sha256": "e44dc7c2e914a32f244d50398c7217d23320ba6eef8282f917710217a69411bd"
+  },
+  {
+   "name": "night.pt",
+   "bytes": 3149438,
+   "sha256": "3189dab22a30e9ea57cba761458561690b589767c36076e2cde28407187b94fd"
+  }
+ ]
+}

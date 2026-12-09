@@ -1,0 +1,448 @@
+{
+ "format_version": 4,
+ "sfreq": 120.0,
+ "n_times": 480,
+ "ch_names": [
+  "C2",
+  "CP2",
+  "P2",
+  "Pz",
+  "CPz",
+  "Cz",
+  "C1",
+  "CP1",
+  "P1",
+  "P3",
+  "PO7",
+  "P5",
+  "TP7",
+  "CP5",
+  "CP3",
+  "C3",
+  "PO8",
+  "P6",
+  "P4",
+  "TP8",
+  "CP6",
+  "CP4",
+  "C6",
+  "C4",
+  "FC6",
+  "FC4",
+  "FC2",
+  "F6",
+  "F4",
+  "F2",
+  "AF4",
+  "AF3",
+  "F5",
+  "F3",
+  "F1",
+  "Fz",
+  "FC5",
+  "FC3",
+  "FC1",
+  "FCz",
+  "C5"
+ ],
+ "class_values": [
+  0,
+  1,
+  2
+ ],
+ "class_names": [
+  "mi",
+  "sub",
+  "word"
+ ],
+ "people": [
+  "P01",
+  "P02",
+  "P03",
+  "P04",
+  "P05",
+  "P06",
+  "P07",
+  "P08",
+  "P09",
+  "P10"
+ ],
+ "views": [
+  "le",
+  "tsg",
+  "erp",
+  "le_car",
+  "tsg_car",
+  "erp_car",
+  "le@0-2",
+  "le@2-4",
+  "le_car@0-2",
+  "le_car@2-4"
+ ],
+ "k0": 5,
+ "min_step": 0.03,
+ "decay": 0.8,
+ "w_max": 0.5,
+ "g0": 0.95,
+ "g_pow": 3,
+ "w_pool": 0.0,
+ "bal_step": 0.05,
+ "router_view": "le_car",
+ "fit": {
+  "C_head": 0.01,
+  "C_router": 0.001,
+  "train_segment": "session",
+  "n_windows": 2655,
+  "head_perm": 2,
+  "router_calibrate": true,
+  "router_prior_mass": [
+   0.06466268059467531,
+   0.09251873617792851,
+   0.08023437007869927,
+   0.39027100712980667,
+   0.06477771608992838,
+   0.10843538625301492,
+   0.09906710593755846,
+   0.045631621128337484,
+   0.08610306009879194,
+   0.07940942762237015
+  ],
+  "wm_n_windows": 2655,
+  "wm_dropped": [
+   "F6",
+   "F4",
+   "F2",
+   "AF4",
+   "AF3",
+   "F5",
+   "F3",
+   "F1",
+   "Fz"
+  ],
+  "wm_k0": 2.0,
+  "wm_prior_rel_diff_to_teacher": 9.326102709777733e-09,
+  "pop_ea_k0": 5.0,
+  "pop_ea_k0_source": 2.0,
+  "rec_R": 70.29016182993453,
+  "rec_dim": 100,
+  "night_source": "artifacts/track2/night-v34-all.pt",
+  "night_sha256": "3189dab22a30e9ea57cba761458561690b589767c36076e2cde28407187b94fd"
+ },
+ "router_bias": [
+  0.5413464734390661,
+  0.18311952436378026,
+  0.325578723979495,
+  -1.256310686229882,
+  0.53956904493166,
+  0.024376224462311597,
+  0.11473324338646052,
+  0.8899297796511453,
+  0.254985749626711,
+  0.33591360464325193
+ ],
+ "deep_w": 0.25,
+ "deep_k0": 2.0,
+ "deep_crop": 440,
+ "deep_offsets": [
+  0,
+  20,
+  40
+ ],
+ "deep_source": "artifacts/track2/deep-pilot/final-shallow-ea.pt",
+ "deep_seeds": [
+  0,
+  1,
+  2,
+  3,
+  4,
+  5,
+  6,
+  7
+ ],
+ "fbc_w": 0.25,
+ "fbc_crops": 3,
+ "fbc_source": "artifacts/track2/deep-pilot/final-fbcnet-ea-plain.pt",
+ "reve_w": 0.25,
+ "reve_crops": 3,
+ "reve_source": "artifacts/track2/deep-pilot/final-reve-lora16-s6.pt",
+ "inc_w": 0.25,
+ "inc_crops": 3,
+ "inc_source": "artifacts/track2/deep-pilot/final-inceptionmi-ea-plain.pt",
+ "pcond2": true,
+ "pcond2_source": "artifacts/track2/v15/final-pe/pcond.pt",
+ "pcond2_agree": true,
+ "pcond2_bf16": true,
+ "pop": true,
+ "pop_source": "artifacts/track2/pop-recol.pt",
+ "sf_recognise": {
+  "thr": 0.97,
+  "nmin": 20,
+  "route": true,
+  "known": true
+ },
+ "insession": {
+  "view": "tsg",
+  "gamma": 4.0,
+  "beta": 3.0,
+  "min_n": 12,
+  "t_full": 90.0,
+  "sinkhorn": 8,
+  "teacher": "pop",
+  "co": true,
+  "known_shrink": 0.6,
+  "gate_lo": 0.6,
+  "gate_width": 0.3,
+  "heads": [
+   {
+    "part": "offdiag",
+    "lam": 0.1,
+    "alpha": 0.375
+   },
+   {
+    "part": "diag",
+    "lam": 0.3,
+    "alpha": 0.15
+   },
+   {
+    "view": "aug",
+    "part": "offdiag",
+    "lam": 0.3,
+    "alpha": 0.3,
+    "known": "off"
+   },
+   {
+    "view": "erp",
+    "part": "all",
+    "lam": 1.0,
+    "alpha": 0.15,
+    "known": "off"
+   },
+   {
+    "view": "tsgk",
+    "part": "offdiag",
+    "lam": 0.1,
+    "alpha": 0.375
+   },
+   {
+    "view": "tsgk",
+    "part": "diag",
+    "lam": 0.3,
+    "alpha": 0.15
+   }
+  ],
+  "robust": true,
+  "state_k": 10,
+  "auto": true,
+  "z0": 2.0,
+  "z1": 4.0,
+  "auto_bal_step": 0.05,
+  "xheads": [
+   {
+    "view": "osc",
+    "lam": 0.3,
+    "alpha": 0.3,
+    "norm": "cz"
+   },
+   {
+    "view": "sh",
+    "lam": 0.3,
+    "alpha": 0.15
+   },
+   {
+    "view": "slow",
+    "lam": 0.3,
+    "alpha": 0.15,
+    "norm": "cz"
+   }
+  ],
+  "retro": "gated",
+  "state_unscaled": true,
+  "amp_guard": 8.0,
+  "xpart": 4,
+  "back": 0.5,
+  "back_iters": 6,
+  "ocw": 0.25,
+  "wmap": {
+   "rank": 32,
+   "c": 10.0
+  },
+  "rank_k": 20,
+  "known_teacher": "prod",
+  "xknown": 0.5
+ },
+ "rid": {
+  "nb": true,
+  "part": true,
+  "cs": 500.0
+ },
+ "rid_source": "artifacts/track2/runid-q-spd1-t05.pt",
+ "rid_recipe": {
+  "kind": "spd",
+  "bands": [
+   [
+    38,
+    58
+   ]
+  ],
+  "n_ch": 41,
+  "scale": 20.0,
+  "shrink": 0.002,
+  "norm_in": false,
+  "head": "eye",
+  "metric": "euclid",
+  "bimap": false,
+  "pairw": false,
+  "d": 0,
+  "hid": 0,
+  "layers": 1,
+  "klen": 65
+ },
+ "rid_trained_on": {
+  "held": "ALL",
+  "people": [
+   "P01",
+   "P02",
+   "P03",
+   "P04",
+   "P05",
+   "P06",
+   "P07",
+   "P08",
+   "P09",
+   "P10"
+  ],
+  "sessions": [
+   "P01|1",
+   "P02|1",
+   "P03|1",
+   "P04|1",
+   "P04|2",
+   "P04|3",
+   "P05|1",
+   "P06|1",
+   "P07|1",
+   "P08|1",
+   "P09|1",
+   "P10|1",
+   "P10|2",
+   "P10|3"
+  ],
+  "n_windows": 2655,
+  "held_sessions": [],
+  "n_held_windows": 0
+ },
+ "rid_train": {
+  "run": "repro-q-spd1-t05",
+  "fold": "ALL",
+  "cfg": {
+   "kind": "spd",
+   "head": "eye",
+   "ext": [],
+   "p_frac": 1.0,
+   "n_sess": 12,
+   "per_run": 8,
+   "lr": 0.003,
+   "front_lr": 0.3,
+   "in_drop": 0.0,
+   "steps": 2000,
+   "evals": [
+    500,
+    1000
+   ],
+   "tau": 0.05,
+   "bands": [
+    [
+     38,
+     58
+    ]
+   ],
+   "deterministic": true
+  },
+  "deterministic": true,
+  "gpu": "NVIDIA A10",
+  "torch": "2.14.0+cu130"
+ },
+ "wm": {
+  "w": 0.15,
+  "gate": true
+ },
+ "rvh": {
+  "lam": 0.3,
+  "alpha": 0.15,
+  "known": 1.0
+ },
+ "agate_exempt": {
+  "people": [
+   "P04"
+  ],
+  "indices": [
+   3
+  ],
+  "reason": "A judgment, not a rule. P04 is the single outlier of the ten released people: its teacher reaches 59.6 / 44.7 % on acquisition / online windows against 72.9 / 72.2 % for the other nine; the agreement between the teacher's three streams is below 0.20 in each of its sessions as a stranger and nobody else is below 0.22; and its own held-out sessions lose with the opening. Every other recognised person gets the opening.",
+  "rule": "explicit list",
+  "listed": [
+   "P04"
+  ],
+  "not_in_this_build": []
+ },
+ "agate": {
+  "lo": 0.15,
+  "hi": 0.277,
+  "gmin": 0.5,
+  "t_min": 30,
+  "c": 0.0,
+  "exempt": [
+   3
+  ]
+ },
+ "pexp": {
+  "g": 1.0,
+  "T": 5.0,
+  "k": 3
+ },
+ "sched": {
+  "head": [
+   -0.027,
+   0.192,
+   0.437,
+   0.698,
+   0.906,
+   1.01,
+   1.059
+  ],
+  "pkg": [
+   1.126,
+   1.104,
+   1.055,
+   1.012,
+   1.0,
+   0.994,
+   0.986
+  ],
+  "teach": [
+   0.05,
+   0.137,
+   0.174,
+   0.156,
+   0.128,
+   0.082,
+   0.022
+  ]
+ },
+ "rec": {
+  "view": "le_car",
+  "tau": [
+   0.4,
+   0.5
+  ],
+  "route": "or",
+  "known": "or",
+  "keep_sf": false,
+  "deep_gate": false
+ },
+ "budget_off": true,
+ "night": {
+  "w": 0.04,
+  "file": "night.pt"
+ }
+}

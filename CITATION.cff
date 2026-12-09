@@ -1,0 +1,13 @@
+cff-version: 1.2.0
+message: "If you use this work, please cite it as below."
+title: "Those Who Can't, Teach. Those Who Can, Teach Worse: Online Test-Time Adaptation of Cross-Subject EEG Decoders with a Frozen Teacher"
+type: software
+authors:
+  - family-names: Elvers
+    given-names: Gereon
+  - family-names: Kim
+    given-names: Tasha
+  - family-names: Parker Jones
+    given-names: Oiwi
+date-released: 2026-12-09
+repository-code: "https://github.com/gereonelvers/those-who-cant-teach"

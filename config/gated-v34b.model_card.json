@@ -1,0 +1,615 @@
+{
+ "track": "bci_decoding",
+ "phase": "PROTEUS three-command",
+ "data": "nm000290 v1.0.0 labeled cue windows, organizer neuralbench _motor_imagery_stream preprocessing (neuroai 0.4.0: microvolts, no scaler/clamp)",
+ "excluded_people": [],
+ "config": {
+  "format_version": 4,
+  "sfreq": 120.0,
+  "n_times": 480,
+  "ch_names": [
+   "C2",
+   "CP2",
+   "P2",
+   "Pz",
+   "CPz",
+   "Cz",
+   "C1",
+   "CP1",
+   "P1",
+   "P3",
+   "PO7",
+   "P5",
+   "TP7",
+   "CP5",
+   "CP3",
+   "C3",
+   "PO8",
+   "P6",
+   "P4",
+   "TP8",
+   "CP6",
+   "CP4",
+   "C6",
+   "C4",
+   "FC6",
+   "FC4",
+   "FC2",
+   "F6",
+   "F4",
+   "F2",
+   "AF4",
+   "AF3",
+   "F5",
+   "F3",
+   "F1",
+   "Fz",
+   "FC5",
+   "FC3",
+   "FC1",
+   "FCz",
+   "C5"
+  ],
+  "class_values": [
+   0,
+   1,
+   2
+  ],
+  "class_names": [
+   "mi",
+   "sub",
+   "word"
+  ],
+  "people": [
+   "P01",
+   "P02",
+   "P03",
+   "P04",
+   "P05",
+   "P06",
+   "P07",
+   "P08",
+   "P09",
+   "P10"
+  ],
+  "views": [
+   "le",
+   "tsg",
+   "erp",
+   "le_car",
+   "tsg_car",
+   "erp_car",
+   "le@0-2",
+   "le@2-4",
+   "le_car@0-2",
+   "le_car@2-4"
+  ],
+  "k0": 5,
+  "min_step": 0.03,
+  "decay": 0.8,
+  "w_max": 0.5,
+  "g0": 0.95,
+  "g_pow": 3,
+  "w_pool": 0.0,
+  "bal_step": 0.05,
+  "router_view": "le_car",
+  "fit": {
+   "C_head": 0.01,
+   "C_router": 0.001,
+   "train_segment": "session",
+   "n_windows": 2655,
+   "head_perm": 2,
+   "router_calibrate": true,
+   "router_prior_mass": [
+    0.06466268059467531,
+    0.09251873617792851,
+    0.08023437007869927,
+    0.39027100712980667,
+    0.06477771608992838,
+    0.10843538625301492,
+    0.09906710593755846,
+    0.045631621128337484,
+    0.08610306009879194,
+    0.07940942762237015
+   ],
+   "wm_n_windows": 2655,
+   "wm_dropped": [
+    "F6",
+    "F4",
+    "F2",
+    "AF4",
+    "AF3",
+    "F5",
+    "F3",
+    "F1",
+    "Fz"
+   ],
+   "wm_k0": 2.0,
+   "wm_prior_rel_diff_to_teacher": 9.326102709777733e-09,
+   "pop_ea_k0": 5.0,
+   "pop_ea_k0_source": 2.0,
+   "rec_R": 70.29016182993453,
+   "rec_dim": 100,
+   "night_source": "artifacts/track2/night-v34-all.pt",
+   "night_sha256": "3189dab22a30e9ea57cba761458561690b589767c36076e2cde28407187b94fd"
+  },
+  "router_bias": [
+   0.5413464734390661,
+   0.18311952436378026,
+   0.325578723979495,
+   -1.256310686229882,
+   0.53956904493166,
+   0.024376224462311597,
+   0.11473324338646052,
+   0.8899297796511453,
+   0.254985749626711,
+   0.33591360464325193
+  ],
+  "deep_w": 0.25,
+  "deep_k0": 2.0,
+  "deep_crop": 440,
+  "deep_offsets": [
+   0,
+   20,
+   40
+  ],
+  "deep_source": "artifacts/track2/deep-pilot/final-shallow-ea.pt",
+  "deep_seeds": [
+   0,
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7
+  ],
+  "fbc_w": 0.25,
+  "fbc_crops": 3,
+  "fbc_source": "artifacts/track2/deep-pilot/final-fbcnet-ea-plain.pt",
+  "reve_w": 0.25,
+  "reve_crops": 3,
+  "reve_source": "artifacts/track2/deep-pilot/final-reve-lora16-s6.pt",
+  "inc_w": 0.25,
+  "inc_crops": 3,
+  "inc_source": "artifacts/track2/deep-pilot/final-inceptionmi-ea-plain.pt",
+  "pcond2": true,
+  "pcond2_source": "artifacts/track2/v15/final-pe/pcond.pt",
+  "pcond2_agree": true,
+  "pcond2_bf16": true,
+  "pop": true,
+  "pop_source": "artifacts/track2/pop-recol.pt",
+  "sf_recognise": {
+   "thr": 0.97,
+   "nmin": 20,
+   "route": true,
+   "known": true
+  },
+  "insession": {
+   "view": "tsg",
+   "gamma": 4.0,
+   "beta": 3.0,
+   "min_n": 12,
+   "t_full": 90.0,
+   "sinkhorn": 8,
+   "teacher": "pop",
+   "co": true,
+   "known_shrink": 0.6,
+   "gate_lo": 0.6,
+   "gate_width": 0.3,
+   "heads": [
+    {
+     "part": "offdiag",
+     "lam": 0.1,
+     "alpha": 0.375
+    },
+    {
+     "part": "diag",
+     "lam": 0.3,
+     "alpha": 0.15
+    },
+    {
+     "view": "aug",
+     "part": "offdiag",
+     "lam": 0.3,
+     "alpha": 0.3,
+     "known": "off"
+    },
+    {
+     "view": "erp",
+     "part": "all",
+     "lam": 1.0,
+     "alpha": 0.15,
+     "known": "off"
+    },
+    {
+     "view": "tsgk",
+     "part": "offdiag",
+     "lam": 0.1,
+     "alpha": 0.375
+    },
+    {
+     "view": "tsgk",
+     "part": "diag",
+     "lam": 0.3,
+     "alpha": 0.15
+    }
+   ],
+   "robust": true,
+   "state_k": 10,
+   "auto": true,
+   "z0": 2.0,
+   "z1": 4.0,
+   "auto_bal_step": 0.05,
+   "xheads": [
+    {
+     "view": "osc",
+     "lam": 0.3,
+     "alpha": 0.3,
+     "norm": "cz"
+    },
+    {
+     "view": "sh",
+     "lam": 0.3,
+     "alpha": 0.15
+    },
+    {
+     "view": "slow",
+     "lam": 0.3,
+     "alpha": 0.15,
+     "norm": "cz"
+    }
+   ],
+   "retro": "gated",
+   "state_unscaled": true,
+   "amp_guard": 8.0,
+   "xpart": 4,
+   "back": 0.5,
+   "back_iters": 6,
+   "ocw": 0.25,
+   "wmap": {
+    "rank": 32,
+    "c": 10.0
+   },
+   "rank_k": 20,
+   "known_teacher": "prod",
+   "xknown": 0.5
+  },
+  "rid": {
+   "nb": true,
+   "part": true,
+   "cs": 500.0
+  },
+  "rid_source": "artifacts/track2/runid-q-spd1-t05.pt",
+  "rid_recipe": {
+   "kind": "spd",
+   "bands": [
+    [
+     38,
+     58
+    ]
+   ],
+   "n_ch": 41,
+   "scale": 20.0,
+   "shrink": 0.002,
+   "norm_in": false,
+   "head": "eye",
+   "metric": "euclid",
+   "bimap": false,
+   "pairw": false,
+   "d": 0,
+   "hid": 0,
+   "layers": 1,
+   "klen": 65
+  },
+  "rid_trained_on": {
+   "held": "ALL",
+   "people": [
+    "P01",
+    "P02",
+    "P03",
+    "P04",
+    "P05",
+    "P06",
+    "P07",
+    "P08",
+    "P09",
+    "P10"
+   ],
+   "sessions": [
+    "P01|1",
+    "P02|1",
+    "P03|1",
+    "P04|1",
+    "P04|2",
+    "P04|3",
+    "P05|1",
+    "P06|1",
+    "P07|1",
+    "P08|1",
+    "P09|1",
+    "P10|1",
+    "P10|2",
+    "P10|3"
+   ],
+   "n_windows": 2655,
+   "held_sessions": [],
+   "n_held_windows": 0
+  },
+  "rid_train": {
+   "run": "repro-q-spd1-t05",
+   "fold": "ALL",
+   "cfg": {
+    "kind": "spd",
+    "head": "eye",
+    "ext": [],
+    "p_frac": 1.0,
+    "n_sess": 12,
+    "per_run": 8,
+    "lr": 0.003,
+    "front_lr": 0.3,
+    "in_drop": 0.0,
+    "steps": 2000,
+    "evals": [
+     500,
+     1000
+    ],
+    "tau": 0.05,
+    "bands": [
+     [
+      38,
+      58
+     ]
+    ],
+    "deterministic": true
+   },
+   "deterministic": true,
+   "gpu": "NVIDIA A10",
+   "torch": "2.14.0+cu130"
+  },
+  "wm": {
+   "w": 0.15,
+   "gate": true
+  },
+  "rvh": {
+   "lam": 0.3,
+   "alpha": 0.15,
+   "known": 1.0
+  },
+  "agate_exempt": {
+   "people": [
+    "P04"
+   ],
+   "indices": [
+    3
+   ],
+   "reason": "A judgment, not a rule. P04 is the single outlier of the ten released people: its teacher reaches 59.6 / 44.7 % on acquisition / online windows against 72.9 / 72.2 % for the other nine; the agreement between the teacher's three streams is below 0.20 in each of its sessions as a stranger and nobody else is below 0.22; and its own held-out sessions lose with the opening. Every other recognised person gets the opening.",
+   "rule": "explicit list",
+   "listed": [
+    "P04"
+   ],
+   "not_in_this_build": []
+  },
+  "agate": {
+   "lo": 0.15,
+   "hi": 0.277,
+   "gmin": 0.5,
+   "t_min": 30,
+   "c": 0.0,
+   "exempt": [
+    3
+   ]
+  },
+  "pexp": {
+   "g": 1.0,
+   "T": 5.0,
+   "k": 3
+  },
+  "sched": {
+   "head": [
+    -0.027,
+    0.192,
+    0.437,
+    0.698,
+    0.906,
+    1.01,
+    1.059
+   ],
+   "pkg": [
+    1.126,
+    1.104,
+    1.055,
+    1.012,
+    1.0,
+    0.994,
+    0.986
+   ],
+   "teach": [
+    0.05,
+    0.137,
+    0.174,
+    0.156,
+    0.128,
+    0.082,
+    0.022
+   ]
+  },
+  "rec": {
+   "view": "le_car",
+   "tau": [
+    0.4,
+    0.5
+   ],
+   "route": "or",
+   "known": "or",
+   "keep_sf": false,
+   "deep_gate": false
+  },
+  "budget_off": true,
+  "night": {
+   "w": 0.04,
+   "file": "night.pt"
+  }
+ },
+ "note": "stateful causal adaptation; reset_state() clears it",
+ "training_data": {
+  "dataset": "PROTEUS public release, nm000290 v1.0.0 (NEMAR)",
+  "licence": "CC BY 4.0",
+  "use": "every fitted part of the package; 2,655 labelled cue windows of ten people minus excluded_people"
+ },
+ "external_data": {
+  "use": "co-training of the teacher network only (pop.pt; docs/track2/METHOD.md item 6): each dataset has its own output slice on the shared trunk; the BNCI2015004 hand / subtraction / word windows also train the PROTEUS output at weight 0.3. No external data at inference.",
+  "people": 402,
+  "windows": 90419,
+  "corpora": [
+   {
+    "name": "Dreyer2023",
+    "source": "Zenodo 8089820",
+    "licence": "CC BY 4.0",
+    "people": 87,
+    "windows": 20607
+   },
+   {
+    "name": "Lee2019 MI",
+    "source": "GigaDB 100542",
+    "licence": "CC0",
+    "people": 54,
+    "windows": 10790
+   },
+   {
+    "name": "PhysionetMI",
+    "source": "PhysioNet eegmmidb 1.0.0",
+    "licence": "ODC-By 1.0",
+    "people": 109,
+    "windows": 19021
+   },
+   {
+    "name": "Shin2017A",
+    "source": "TU Berlin hBCI",
+    "licence": "GNU GPL",
+    "people": 29,
+    "windows": 5213
+   },
+   {
+    "name": "Shin2017B",
+    "source": "TU Berlin hBCI",
+    "licence": "GNU GPL",
+    "people": 29,
+    "windows": 5211
+   },
+   {
+    "name": "BNCI2015004 (Scherer 2015)",
+    "source": "BNCI Horizon 2020",
+    "licence": "CC BY-NC-ND 4.0",
+    "people": 9,
+    "windows": 7100
+   },
+   {
+    "name": "Wang2022",
+    "source": "OpenNeuro ds004148",
+    "licence": "CC0",
+    "people": 60,
+    "windows": 17979
+   },
+   {
+    "name": "Shin 2018 word generation",
+    "source": "DepositOnce 10.14279/depositonce-5830",
+    "licence": "CC0",
+    "people": 25,
+    "windows": 4498
+   }
+  ],
+  "rebuild": "python -m track2.reproduce corpus pop"
+ },
+ "pretrained_weights": [
+  {
+   "name": "brain-bzh/reve-base",
+   "revision": "dc2a075c287bb2f6c04ee5875bd79535a0f7dba6",
+   "licence": "REVE Responsible Use License v1.0 (text in REVE_LICENSE.txt)",
+   "use": "frozen encoder with our LoRA and head weights; modified from REVE"
+  },
+  {
+   "name": "brain-bzh/reve-positions",
+   "revision": "befa5b57a455b77cf302daf610c2e9ed8140bace",
+   "use": "electrode position embedding, used once offline"
+  }
+ ],
+ "trained_from_scratch": [
+  "ShallowFBCSPNet and EEGInceptionMI (braindecode 1.8.1 architectures)",
+  "FBCNet (own implementation)",
+  "teacher network tri3 (track2/pop_net.py)",
+  "classical decoder and in-session statistics",
+  "run-identity encoder (track2/runid_net.py)",
+  "night pipeline encoders and read-outs (track2/night_core.py, track2/v34_night_train.py)"
+ ],
+ "teacher": {
+  "network": "tri3, twelve seeds, trained with the covariance of the session's other run type injected into half of the training windows (track2/runtype_net.py, rt = {recol: 0.5}); same external corpus as above",
+  "readout": "the three stream read-outs refitted by logistic regression on the acquisition (cue-only) windows of the package's training people and folded into the head layers (track2/runtype_final.py)",
+  "file": "pop.pt (same tensors and shapes as the earlier teacher file)",
+  "evidence": "reports/track2/runtype-teacher.md"
+ },
+ "run_identity_encoder": {
+  "what": "one learned temporal filter (65 taps, initialised as a 38-58 Hz band-pass), channel covariance with learned shrinkage, whitening with the log-Euclidean mean of the training windows, matrix logarithm, upper triangle with one learned weight for the diagonal: 861 numbers per window, 68 learned parameters",
+  "labels": "run labels only (which run of its session a window belongs to); no class labels",
+  "data": "PROTEUS public release only (the package's training sessions); no external data",
+  "use": "second state vector of the in-session heads (balancing neighbourhoods, state partialling); weights rid_* in weights.npz",
+  "recipe": "q-spd1-t05 (track2/runid_modal.py)",
+  "evidence": "reports/track2/stack-v29.md"
+ },
+ "product_schedule": {
+  "what": "21 constants (head weight, package exponent, teacher exponent at seven window counts); nothing fitted in the package build",
+  "evidence": "reports/track2/stack-v29.md"
+ },
+ "window_mean_model": {
+  "what": "linear model (3 x 41 read-out, shrinkage LDA) on the mean of every channel over the window, the nine frontal channels left out, under the teacher's causal whitening of the stream; its posterior, balanced like the teacher's, multiplies the package's blend at exponent 0.15 x (1 - recognition gate) before the in-session heads",
+  "data": "the package's training windows with their class labels; PROTEUS public release only",
+  "use": "unrecognised streams; arrays wm_* in weights.npz; no state besides one balance history per stream",
+  "evidence": "reports/track2/v30-slow.md"
+ },
+ "recognised_stream_opening": {
+  "what": "on a recognised stream the in-session heads' recognition gate g becomes g (1 - (1 - gmin) clip((d - lo) / (hi - lo), 0, 1)) from the 31st window on, d = the running agreement (mean pairwise Cohen kappa) of the teacher's three streams over the stream so far; thresholds from another data set (62 people); nothing fitted in the build; an unrecognised stream is untouched (constants lo 0.15, hi 0.277, gmin 0.5)",
+  "exempt_people": "fixed at build time; a stream recognised as one of them, or whose person is not certain, keeps the unopened gate; who and why: config.agate_exempt",
+  "exemption_as_defined": {
+   "people": [
+    "P04"
+   ],
+   "reason": "A judgment, not a rule. P04 is the single outlier of the ten released people: its teacher reaches 59.6 / 44.7 % on acquisition / online windows against 72.9 / 72.2 % for the other nine; the agreement between the teacher's three streams is below 0.20 in each of its sessions as a stranger and nobody else is below 0.22; and its own held-out sessions lose with the opening. Every other recognised person gets the opening."
+  },
+  "evidence": "reports/track2/returning-bed.md (follow-up 2), reports/track2/v31-returning-real.md"
+ },
+ "person_expert_mix": {
+  "what": "for streams the open-set recogniser does not accept: each person-conditioned network's output is r x its usual mix + (1 - r) x a mix of its person heads weighted by the person posterior at temperature 5 on its 3 largest entries (weight 1 on the person heads), r = the recogniser's gate of the window; nothing fitted",
+  "evidence": "reports/track2/v32-stranger-stack.md, reports/track2/spread-package.md"
+ },
+ "teacher_alignment_prior": {
+  "what": "the teacher's causal whitening of a stream starts from 5 pseudo-windows of the training covariance (pop.pt entry ea_k0; the trained file has 2); it also sets the whitening the window-mean model reads; nothing refitted",
+  "evidence": "reports/track2/perf-audit-v30.md (A09), reports/track2/spread-package.md"
+ },
+ "reve_feature_head": {
+  "what": "one more label-free in-session kernel head (ridge 0.3, exponent 0.15) on what the person-conditioned REVE-LoRA network hands to its read-out heads (crop mean, twelve seeds concatenated: 7,872 numbers per window), not state-partialled, unrecognised streams only; nothing fitted in the build, no extra forward pass",
+  "evidence": "reports/track2/stack-v30.md, reports/track2/anatomy-v28.md (stage 3)"
+ },
+ "recogniser": {
+  "what": "open-set recognition of released people: nearest person mean of the stream's running mean log band-power profile (287 entries of the router view, 100 principal components whitened by the within-run covariance), gate from the ratio of that distance to the distance between released people",
+  "data": "the package's training windows; person, session and run labels; no class labels",
+  "use": "either-or next to the router and the deep person classifier (routing of the per-person classical head, recognition gate of the in-session heads); weights rec_* in weights.npz",
+  "evidence": "reports/track2/known4.md"
+ },
+ "code_commit": "917ccc0cdede28491ca5b633384b8c5885608c5e",
+ "night_pipeline": {
+  "what": "a second, independent causal pipeline (the 'night' pipeline, port form M1) whose class probabilities multiply the package's final output of every window at the fixed weight 0.04 (p x (p_night + 1e-6)^0.04, renormalised); nothing feeds back into the package. Per stream and window: its own causal whitening (running mean covariance with the training covariance as a prior of one window); four small spatial-first convolutional encoders (0.2 M parameters each); two cross-person logistic read-outs (window mean per channel; 4-8 / 8-13 / 13-30 Hz power in four 1-s segments); its own label-free in-stream learner (ridge read-outs of five views on the buffer's soft labels with exact leave-one-out, class balance within groups of windows that a 38-58 Hz covariance view puts together, Ward clusters, refits at a thinning rate). A window whose amplitude is more than 100 times off the stream's running median, or with non-finite views, is left out of it (that window keeps the package's output); after a numerical failure the branch stops for the rest of the stream (the package's output alone); no limit on the stream's length",
+  "training": "encoders trained on all 2,655 released windows of the ten people (four seeds, 12,000 steps, random rotations of the whitened sensor space and time-stretch per session block, session-centred cross-entropy; no external data); read-outs fitted on the same windows; file night.pt (format night-m1-v1)",
+  "reference": "track2/night_ref.py (night_stream._h_gen, night_feats.views), settings m1_prm of track2/night_port_cfg.json",
+  "evidence": "reports/track2/standalone-night.md (stage 2, form M1, weighting C), reports/track2/chain-v34.md",
+  "rebuild": "python -m track2.v34_night_static; modal run track2/v34_night_modal.py (fold ALL); python -m track2.v34_night_blob"
+ },
+ "selection": {
+  "pieces": "the night pipeline M1 (as in gated-v34: same code, same night.pt) multiplied into gated-v32sa's final output at weight 0.04 instead of gated-v34's 0.05; nothing else differs from gated-v34",
+  "selected_on": "the ten released people (reports/track2/standalone-night.md): the pipeline's design and the form M1 (the smallest of five forms within 0.1 of the best, a rule declared before the stage-2 numbers) were chosen on these people's leave-one-person-out scores; the weight 0.05 is the value every leave-one-person-out fold chose in stage 1, fixed before the stage-2 runs",
+  "result_against_gated_v32sa": "stage 2 (fold encoders y1, stored gated-v32sa streams, fixed weight 0.05): ten strangers +0.28 / +0.41 / +0.49 (s.e. 0.27) / +0.67 local person points (recording order / grouped by task / random permutation, ten draws / runs shuffled, ten draws); sixteen recognised sessions of P04 and P10: -0.08 / -0.12 / +0.23 / +0.58; with the streaming reference night_ref.py in place of the stored-stream simulation (reports/track2/night-check-mac.md) +0.26 / +0.48 / +0.49 / +0.68 and -0.15 / -0.09 / +0.28 / +0.57; the gain sits in the people the package finds hardest (P05, P04, P03), and the weight is close to where the combination turns negative on the recognised sessions (w = 0.1: -0.4 to -1.0)",
+  "bar": "the stage's declared go bar (+0.5 nested under the permutation on the strangers) was met only by other weightings; the fixed-weight form was ported by the coordinator's decision (requests R67, R68)",
+  "fitted": "new: night.pt (four encoders and two linear read-outs, all 2,655 released windows of the ten people); every other array and network file is gated-v32sa's",
+  "weight": "0.04 instead of 0.05, chosen after the stage-2 numbers were known (post hoc, reports/track2/adversarial-review/REVIEW-v34.md sections 4.2, 4.3 and 5): a leave-one-person-out choice over a grid in steps of 0.01 picks 0.04 in seven of the ten folds and on all ten people; at 0.04 all eight side x order cells of stage 2 are better than at 0.05 (strangers +0.53 / +0.52 / +0.51 / +0.70, recognised +0.22 / +0.07 / +0.36 / +0.75 local person points); and 0.04 is further from the calibration cliff (if the night outputs are 1.5 times sharper on new data, the recognised gain vanishes at 0.05)",
+  "evidence": "reports/track2/chain-v34b.md (equivalence on 15 folds x 4 orders and the checks of this ZIP), reports/track2/chain-v34.md"
+ }
+}

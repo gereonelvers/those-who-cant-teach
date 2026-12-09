@@ -1,0 +1,42 @@
+# Files of the platform-agnostic (Modal-free) reproduction route of Track 2. One path per line, relative to the repository root.
+# New files:
+docs/track2/audit/LOCAL_REPRODUCTION.md
+docs/track2/audit/LOCAL_BACKEND_FILES.txt
+docker/Dockerfile.track2-audit
+docker/Dockerfile.track2-audit.dockerignore
+.dockerignore
+scripts/reproduce_local.sh
+scripts/track2_local_rental.py
+tests/test_track2_local_backend.py
+track2/local_chk_modal.py
+track2/local_chk_report.py
+track2/local_chk_v15pe.py
+reports/track2/local-rebuild-checks.json
+reports/track2/local-rebuild-v15pe.json
+track2/local_backend/README.md
+track2/local_backend/__init__.py
+track2/local_backend/bin/modal
+track2/local_backend/launchers.txt
+track2/local_backend/report.py
+track2/local_backend/locks/py3.12-7d8df5a0a19f.txt
+track2/local_backend/locks/py3.13-3c8a436c8957.txt
+track2/local_backend/locks/py3.13-48c7e4b10ec0.txt
+track2/local_backend/locks/py3.13-5095fbdee529.txt
+track2/local_backend/locks/py3.13-742e618af9e9.txt
+track2/local_backend/locks/py3.13-794a68f695ab.txt
+track2/local_backend/locks/py3.13-8a62a620431d.txt
+track2/local_backend/locks/py3.13-aa3d0161a5fa.txt
+track2/local_backend/locks/py3.13-c4e3acfc7de8.txt
+track2/local_backend/locks/py3.13-e801b00bedd2.txt
+track2/local_backend/shim/modal/__init__.py
+track2/local_backend/shim/modal/_api.py
+track2/local_backend/shim/modal/_cli.py
+track2/local_backend/shim/modal/_envs.py
+track2/local_backend/shim/modal/_runtime.py
+track2/local_backend/shim/modal/_worker.py
+track2/local_backend/shim/modal/exception.py
+track2/local_backend/shim/modal/gpu.py
+# Changed files (guarded switch only; the Modal route behaves as before):
+track2/reproduce.py
+scripts/bootstrap.sh
+docs/track2/SUBMISSION.md

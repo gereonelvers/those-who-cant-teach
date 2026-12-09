@@ -1,0 +1,14 @@
+{
+ "id": 1060839,
+ "phase": "Sealed Phase",
+ "submitted_at_local": "2026-11-19 20:39 CET (19:39 UTC)",
+ "model": "pnpl-proteus-gated-v34b (gated-v32sa x night pipeline M1^0.04)",
+ "artifact": "release track2-v34b of this repository: pnpl-proteus-gated-v34b.zip",
+ "sha256": "71ea0de5a617d094306cafb42d90b9a577e63c1772de085891f31b0b67797d0d",
+ "code_commit": "917ccc0 of the source repository (track2/proteus_submission.py = submission.py in the ZIP, sha256 d591695daf9821e2e9d0913e35d6163ac8de5e6fee9b6b6dda20d3283e6b741d); checks: reports/track2/chain-v34b.md",
+ "git_tag": "release track2-v34b",
+ "status": "Finished",
+ "score_balanced_accuracy_cell_mean": 0.86,
+ "run_seconds": 2012.68,
+ "source": "entry of the team ledger reports/track2/codabench-submissions.json (source repository); its free-text note is left out of this export"
+}
