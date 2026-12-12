@@ -4,9 +4,11 @@
 
 Gereon Elvers, Tasha Kim, Oiwi Parker Jones (team PNPL)
 
-Our entry in Track 2 (BCI decoding) of the [EEG/EMG Foundation Challenge 2026](https://neural-interfaces26.github.io),
+Joint third place in Track 2 (BCI decoding) of the [EEG/EMG Foundation Challenge 2026](https://neural-interfaces26.github.io),
 presented at the NeurIPS 2026 workshop [Foundation Models for the Brain and Body](https://brainbodyfm-workshop.github.io/).
-Sealed score 0.860 (balanced accuracy, three classes).
+Sealed score 0.860 (balanced accuracy, three classes), confirmed by the organisers' reproducibility audit.
+
+**[Poster (PDF)](poster/poster-a1.pdf)**
 
 ![EEG arrives one window at a time; a frozen teacher guesses; the student refits; everything is reset after the session](assets/comic-strip.png)
 
@@ -30,7 +32,7 @@ right 89% of the time.
 
 ![Three charts: accuracy over a session, sixty teacher swaps, and the points lost when a part is removed](assets/results-strip-with-teacher-line.png)
 
-- **Sealed test set:** 0.860.
+- **Sealed test set:** 0.860, joint third place after the audit.
 - **Ten held-out people** (leave-one-person-out, random window order): 70.6% for the static base decoder, 84.1% for
   the full system. All ten people improve.
 - **Within a session:** from 71% on the first 12 windows to 89% after window 130.
